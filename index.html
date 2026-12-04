@@ -4,18 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Sicbo Royal">
-    <meta name="theme-color" content="#041114">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>Tài Xỉu Sicbo Royal Simulator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #041114;
+            --bg-dark: #06181b;
             --table-teal: #0b2e34;
-            --table-border: #f59e0b;
+            --table-border: #d4af37;
             --cell-bg: #0f3d44;
             --cell-hover: #165660;
             --cell-win: #f59e0b;
@@ -29,10 +27,13 @@
 
         body {
             margin: 0;
-            padding: 0;
+            padding-top: max(3px, env(safe-area-inset-top));
+            padding-bottom: max(3px, env(safe-area-inset-bottom));
+            padding-left: max(6px, env(safe-area-inset-left));
+            padding-right: max(6px, env(safe-area-inset-right));
             background-color: var(--bg-dark);
             background-image:
-                radial-gradient(circle at 50% 42%, rgba(20, 95, 108, 0.55) 0%, rgba(6, 26, 31, 0.9) 55%, #02090b 100%),
+                radial-gradient(circle at 50% 44%, rgba(20, 96, 110, 0.62) 0%, rgba(7, 30, 35, 0.92) 58%, #02090b 100%),
                 repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 8px);
             font-family: 'Inter', sans-serif;
             color: #f8fafc;
@@ -51,43 +52,39 @@
 
         @media screen and (max-height: 520px) and (orientation: landscape) {
             .compact-header {
-                padding: 2px 6px !important;
+                padding: 1px 6px !important;
                 gap: 4px !important;
             }
             .compact-footer {
-                padding: 2px 6px !important;
+                padding: 1px 6px !important;
                 gap: 4px !important;
             }
             .chip-btn {
-                width: 32px !important;
-                height: 32px !important;
-                font-size: 9px !important;
+                width: 31px !important;
+                height: 31px !important;
+                font-size: 8.5px !important;
                 border-width: 2px !important;
             }
             .chip-btn.selected {
-                transform: translateY(-2px) scale(1.06) !important;
+                transform: translateY(-2px) scale(1.08) !important;
             }
             .shaker-wrap {
-                width: 40px !important;
-                height: 40px !important;
+                width: 38px !important;
+                height: 38px !important;
             }
             .shaker-dome {
-                width: 40px !important;
-                height: 40px !important;
+                width: 38px !important;
+                height: 38px !important;
                 border-width: 2px !important;
             }
             .shaker-dome::after {
-                width: 11px !important;
-                height: 11px !important;
+                width: 10px !important;
+                height: 10px !important;
             }
             .timer-ring {
-                width: 32px !important;
-                height: 32px !important;
+                width: 30px !important;
+                height: 30px !important;
                 font-size: 13px !important;
-            }
-            .casino-table {
-                border-width: 2px !important;
-                border-radius: 16px !important;
             }
             .dice-face {
                 width: 15px !important;
@@ -106,83 +103,42 @@
                 border-radius: 2.5px !important;
             }
             .side-players-col {
-                width: 68px !important;
-                gap: 4px !important;
+                width: 56px !important;
+                gap: 2px !important;
             }
             .bot-card {
-                padding: 3px 4px !important;
-                border-radius: 10px !important;
+                padding: 1px !important;
             }
             .bot-avatar-circle {
-                width: 24px !important;
-                height: 24px !important;
+                width: 25px !important;
+                height: 25px !important;
                 font-size: 13px !important;
             }
             .bot-name-text {
-                font-size: 8px !important;
+                font-size: 7.5px !important;
                 margin-top: 1px !important;
             }
             .bot-bal-text {
-                font-size: 9px !important;
+                font-size: 8px !important;
             }
-        }
-
-        .dice-face {
-            width: 20px;
-            height: 20px;
-            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
-            border-radius: 4.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 1px 1px #ffffff;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            padding: 2.5px;
-            gap: 1px;
-            flex-shrink: 0;
-        }
-
-        .dice-face.lg {
-            width: 32px;
-            height: 32px;
-            border-radius: 7px;
-            padding: 3.5px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.75), inset 0 2px 2px #ffffff;
-        }
-
-        .dice-face.bowl-mini {
-            width: 15px;
-            height: 15px;
-            border-radius: 3.5px;
-            padding: 1.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 1px #ffffff;
         }
 
         .font-display {
             font-family: 'Chakra Petch', sans-serif;
         }
 
-        .royal-bar {
-            background: linear-gradient(180deg, rgba(15, 28, 34, 0.96) 0%, rgba(7, 16, 20, 0.98) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.42);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
-        }
-
+        /* Bàn cược hòa vào mặt nỉ xanh ngọc */
         .casino-table {
-            background:
-                radial-gradient(ellipse at 50% 45%, #165963 0%, #0b333a 58%, #051c20 100%);
-            border: 3px solid #eab308;
-            box-shadow:
-                0 0 0 2px #78350f,
-                0 8px 24px rgba(0, 0, 0, 0.8),
-                inset 0 0 36px rgba(0, 0, 0, 0.72);
-            border-radius: 24px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             position: relative;
             will-change: transform;
         }
 
         .bet-cell {
-            background: linear-gradient(180deg, rgba(16, 64, 72, 0.88) 0%, rgba(9, 39, 45, 0.95) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.36);
+            background: linear-gradient(180deg, rgba(16, 67, 75, 0.88) 0%, rgba(10, 44, 50, 0.95) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.38);
             border-radius: 9px;
             transition: transform 0.12s ease, border-color 0.12s ease;
             position: relative;
@@ -200,7 +156,7 @@
         }
 
         .bet-cell:active {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         .bet-cell.winner {
@@ -253,113 +209,12 @@
             box-shadow: 0 0 0 1.5px #fde047, 0 0 8px rgba(250, 204, 21, 0.85);
         }
 
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            margin: 0;
-            padding-top: max(4px, env(safe-area-inset-top));
-            padding-bottom: max(4px, env(safe-area-inset-bottom));
-            padding-left: max(6px, env(safe-area-inset-left));
-            padding-right: max(6px, env(safe-area-inset-right));
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 45%, #113e46 0%, #051214 100%);
-            font-family: 'Inter', sans-serif;
-            color: #f8fafc;
-            overflow: hidden;
-            height: 100dvh;
-            width: 100vw;
-            display: flex;
-            flex-direction: column;
-        }
-
-        @media screen and (max-width: 640px) and (orientation: portrait) {
-            #rotateHint {
-                display: flex !important;
-            }
-        }
-
-        @media screen and (max-height: 520px) and (orientation: landscape) {
-            .compact-header {
-                padding: 2px 6px !important;
-                gap: 4px !important;
-            }
-            .compact-footer {
-                padding: 2px 6px !important;
-                gap: 4px !important;
-            }
-            .chip-btn {
-                width: 32px !important;
-                height: 32px !important;
-                font-size: 9px !important;
-                border-width: 2px !important;
-            }
-            .chip-btn.selected {
-                transform: translateY(-2px) scale(1.06) !important;
-            }
-            .shaker-wrap {
-                width: 40px !important;
-                height: 40px !important;
-            }
-            .shaker-dome {
-                width: 40px !important;
-                height: 40px !important;
-                border-width: 2px !important;
-            }
-            .shaker-dome::after {
-                width: 11px !important;
-                height: 11px !important;
-            }
-            .timer-ring {
-                width: 32px !important;
-                height: 32px !important;
-                font-size: 13px !important;
-            }
-            .casino-table {
-                border-width: 2px !important;
-                border-radius: 14px !important;
-            }
-            .dice-face {
-                width: 15px !important;
-                height: 15px !important;
-                padding: 1.5px !important;
-            }
-            .dice-face.lg {
-                width: 18px !important;
-                height: 18px !important;
-                padding: 2px !important;
-            }
-            .side-players-col {
-                width: 68px !important;
-                gap: 4px !important;
-            }
-            .bot-card {
-                padding: 3px 4px !important;
-                border-radius: 10px !important;
-            }
-            .bot-avatar-circle {
-                width: 24px !important;
-                height: 24px !important;
-                font-size: 13px !important;
-            }
-            .bot-name-text {
-                font-size: 8px !important;
-                margin-top: 1px !important;
-            }
-            .bot-bal-text {
-                font-size: 9px !important;
-            }
-        }
-
         .dice-face {
             width: 20px;
             height: 20px;
-            background: linear-gradient(145deg, #ffffff, #e2e8f0);
-            border-radius: 4px;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.6), inset 0 1px 1px #fff;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
+            border-radius: 4.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 1px 1px #ffffff;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: repeat(3, 1fr);
@@ -369,64 +224,19 @@
         }
 
         .dice-face.lg {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 7px;
-            padding: 4px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.7), inset 0 2px 2px #fff;
+            padding: 3.5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.75), inset 0 2px 2px #ffffff;
         }
 
-        .font-display {
-            font-family: 'Chakra Petch', sans-serif;
-        }
-
-        .casino-table {
-            background: radial-gradient(ellipse at center, #12454d 0%, #09262b 85%, #061a1e 100%);
-            border: 3px solid #ca8a04;
-            box-shadow: 0 0 30px rgba(202, 138, 4, 0.25), inset 0 0 50px rgba(0, 0, 0, 0.7);
-            border-radius: 24px;
-            position: relative;
-        }
-
-        .bet-cell {
-            background: rgba(11, 46, 52, 0.88);
-            border: 1px solid rgba(212, 175, 55, 0.38);
-            border-radius: 8px;
-            transition: all 0.15s ease;
-            position: relative;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: visible;
-        }
-
-        .bet-cell:hover {
-            background: rgba(22, 86, 96, 0.95);
-            border-color: #fde047;
-            box-shadow: inset 0 0 12px rgba(253, 224, 71, 0.25);
-        }
-
-        .bet-cell:active {
-            transform: scale(0.97);
-        }
-
-        .bet-cell.winner {
-            animation: winPulse 0.7s infinite alternate;
-            border-color: #fde047 !important;
-            z-index: 15;
-        }
-
-        @keyframes winPulse {
-            0% {
-                background: rgba(217, 119, 6, 0.45);
-                box-shadow: 0 0 10px #f59e0b, inset 0 0 15px #fde047;
-            }
-            100% {
-                background: rgba(245, 158, 11, 0.8);
-                box-shadow: 0 0 24px #fde047, inset 0 0 25px #ffffff;
-            }
+        .dice-face.bowl-mini {
+            width: 15px;
+            height: 15px;
+            border-radius: 3.5px;
+            padding: 1.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 1px #ffffff;
         }
 
         .pip {
@@ -441,15 +251,15 @@
         }
 
         .chip-btn {
-            width: 52px;
-            height: 52px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Chakra Petch', sans-serif;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12px;
             color: #fff;
             text-shadow: 0 1px 2px rgba(0,0,0,0.9);
             border: 3px dashed rgba(255,255,255,0.85);
@@ -460,7 +270,7 @@
         }
 
         .chip-btn.selected {
-            transform: translateY(-6px) scale(1.1);
+            transform: translateY(-5px) scale(1.1);
             box-shadow: 0 0 18px #fde047, 0 8px 12px rgba(0,0,0,0.7);
             border-color: #fde047;
         }
@@ -477,29 +287,28 @@
         .chip-25m { background: radial-gradient(circle, #7c3aed 0%, #2e1065 100%); border-color: #fde047; }
         .chip-50m { background: radial-gradient(circle, #be185d 0%, #500724 100%); border-color: #fde047; }
         .chip-100m { background: radial-gradient(circle, #f59e0b 0%, #1e1b4b 100%); border-color: #ffffff; box-shadow: 0 0 10px rgba(251,191,36,0.6); }
-        .chip-allin { background: radial-gradient(circle, #ef4444 0%, #090d16 100%); border-color: #fde047; font-size: 10px !important; }
+        .chip-allin { background: radial-gradient(circle, #ef4444 0%, #090d16 100%); border-color: #fde047; font-size: 9px !important; }
 
-        .board-chip {
-            width: 24px;
-            height: 24px;
+        /* Phỉnh nhỏ gọn sát góc dưới phải của ô, tuyệt đối không che số & xúc xắc ở giữa ô */
+        .board-chip-scatter {
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
-            font-size: 8px;
-            font-weight: 800;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px dashed rgba(255,255,255,0.9);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.85);
+            font-size: 0px;
+            color: transparent;
+            border: 1.5px dashed rgba(255,255,255,0.88);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.9);
             position: absolute;
+            bottom: 2px;
+            right: 2px;
             pointer-events: none;
-            z-index: 10;
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0.85;
+            z-index: 8;
         }
 
         .shaker-dome {
-            width: 78px;
-            height: 78px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             background: radial-gradient(circle at 35% 30%, #475569 0%, #1e293b 45%, #090d16 100%);
             border: 3px solid #eab308;
@@ -516,8 +325,8 @@
 
         .shaker-dome::after {
             content: '';
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04);
             box-shadow: 0 2px 5px rgba(0,0,0,0.8);
@@ -540,7 +349,7 @@
 
         .avatar-ring {
             border: 2px solid #eab308;
-            box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+            box-shadow: 0 0 10px rgba(234, 179, 8, 0.45);
             background: #0f172a;
         }
 
@@ -629,32 +438,34 @@
 
         .bot-flying-chip {
             position: fixed;
-            width: 22px;
-            height: 22px;
+            top: 0;
+            left: 0;
+            width: 17px;
+            height: 17px;
             border-radius: 50%;
-            font-size: 7px;
+            font-size: 5.5px;
             font-weight: 800;
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px dashed rgba(255, 255, 255, 0.95);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+            border: 1.5px dashed rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
             z-index: 45;
             pointer-events: none;
             will-change: transform, opacity;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
 
         .bot-delta-popup {
             position: absolute;
-            top: -14px;
+            top: -12px;
             left: 50%;
             transform: translateX(-50%);
             font-family: 'Chakra Petch', sans-serif;
             font-weight: 800;
-            font-size: 10px;
-            padding: 1px 6px;
+            font-size: 9px;
+            padding: 1px 5px;
             border-radius: 9999px;
             white-space: nowrap;
             z-index: 30;
@@ -671,24 +482,45 @@
 
         .cell-total-pool {
             position: absolute;
-            top: 2px;
+            top: 1.5px;
             left: 3px;
-            background: rgba(15, 23, 42, 0.88);
-            color: #67e8f9;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: rgba(226, 232, 240, 0.65);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
             font-family: 'Chakra Petch', sans-serif;
             font-weight: 700;
-            font-size: 9px;
-            padding: 0px 4px;
-            border-radius: 5px;
-            border: 1px solid rgba(103, 232, 249, 0.45);
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+            font-size: 8px;
+            line-height: 1;
+            padding: 0;
             z-index: 18;
             pointer-events: none;
             white-space: nowrap;
         }
 
+        /* Hiệu ứng lóe viền cực kín ở giây 20 */
+        @keyframes subtleHintGlint {
+            0% {
+                border-color: #eab308;
+                box-shadow: 0 0 10px rgba(234, 179, 8, 0.45);
+            }
+            45% {
+                border-color: #fef9c3;
+                box-shadow: 0 0 15px rgba(254, 240, 138, 0.72), inset 0 0 6px rgba(254, 249, 195, 0.45);
+            }
+            100% {
+                border-color: #eab308;
+                box-shadow: 0 0 10px rgba(234, 179, 8, 0.45);
+            }
+        }
+
+        .avatar-secret-glint {
+            animation: subtleHintGlint 0.48s ease-in-out 1;
+        }
+
         /* =====================================================================
-           NÂNG CẤP UI NẶN BÁT XÚC XẮC 3D CHÂN THỰC
+           UI NẶN BÁT XÚC XẮC 3D CHÂN THỰC
            ===================================================================== */
         .squeeze-stage {
             position: relative;
@@ -739,7 +571,6 @@
             position: relative;
         }
 
-        /* Viên xúc xắc 3D trong lòng đĩa */
         .squeeze-dice-3d {
             width: 56px;
             height: 56px;
@@ -773,7 +604,6 @@
             box-shadow: inset 0 1px 2px rgba(69, 10, 10, 0.9), 0 0 6px rgba(239, 68, 68, 0.45);
         }
 
-        /* Nắp bát 3D kéo tay */
         .squeeze-bowl {
             width: 226px;
             height: 226px;
@@ -857,16 +687,14 @@
         </button>
     </div>
 
-    <!-- TẦNG 1: THANH THÔNG TIN & LỊCH SỬ PHIÊN -->
-    <header class="compact-header royal-bar w-full max-w-7xl mx-auto flex items-center justify-between gap-1 px-2 py-1 rounded-xl sm:rounded-2xl shrink-0 overflow-hidden">
-        <!-- Trái: Kết quả ván trước + Bảng cầu ngang -->
-        <div class="flex items-center gap-1 sm:gap-2 min-w-0 shrink">
-            <button id="btnRules" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-amber-500/30 to-amber-700/30 border border-amber-400/60 text-amber-300 flex items-center justify-center font-bold text-[11px] sm:text-sm hover:brightness-125 transition shrink-0 shadow" title="Luật chơi & Tỷ lệ">
+    <!-- TẦNG 1: THANH THÔNG TIN TRÊN CÙNG -->
+    <header class="compact-header w-full max-w-7xl mx-auto flex items-center justify-between gap-1 px-2 py-0.5 shrink-0 overflow-hidden">
+        <div class="flex items-center gap-1.5 min-w-0 shrink">
+            <button id="btnRules" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/80 border border-amber-400/70 text-amber-300 flex items-center justify-center font-bold text-xs shadow hover:brightness-125 transition shrink-0" title="Luật chơi & Tỷ lệ">
                 ?
             </button>
 
-            <!-- Kết quả phiên vừa mở -->
-            <div class="flex items-center gap-1.5 bg-gradient-to-r from-teal-950 to-slate-900 border border-amber-500/45 px-2 py-0.5 rounded-lg sm:rounded-xl shrink-0 shadow-inner">
+            <div class="flex items-center gap-1.5 bg-teal-950/85 border border-amber-500/50 px-2 py-0.5 rounded-xl shrink-0">
                 <div id="lastDiceContainer" class="flex items-center gap-0.5"></div>
                 <div class="text-[10px] sm:text-xs font-display font-extrabold pl-1.5 border-l border-amber-500/35 whitespace-nowrap">
                     <span id="lastSumText" class="text-amber-300">9</span>
@@ -875,83 +703,71 @@
                 </div>
             </div>
 
-            <!-- Bảng cầu ngang -->
-            <div id="beadRoadBox" class="flex items-center gap-1.5 bg-slate-950/90 border border-amber-500/35 px-2 py-0.5 rounded-lg sm:rounded-xl min-w-0 cursor-pointer hover:border-amber-400 transition shadow-inner" title="Bấm để xem thống kê cầu & lịch sử chi tiết">
-                <div class="hidden md:flex items-center gap-1.5 text-[9px] font-bold pr-1.5 border-r border-slate-800 whitespace-nowrap shrink-0">
-                    <span class="flex items-center gap-1 text-rose-400"><i class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_5px_#f43f5e] inline-block"></i>TÀI(<span id="countTai">0</span>)</span>
-                    <span class="flex items-center gap-1 text-sky-400"><i class="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_5px_#0ea5e9] inline-block"></i>XỈU(<span id="countXiu">0</span>)</span>
-                    <span class="flex items-center gap-1 text-amber-400"><i class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_5px_#facc15] inline-block"></i>BÃO(<span id="countBao">0</span>)</span>
+            <div id="beadRoadBox" class="flex items-center gap-1.5 bg-slate-950/85 border border-amber-500/40 px-2 py-0.5 rounded-full min-w-0 cursor-pointer hover:border-amber-400 transition" title="Bấm để xem thống kê cầu & lịch sử chi tiết">
+                <div id="beadRoad" class="flex items-center gap-1 py-0.5 px-0.5 overflow-x-auto max-w-[110px] sm:max-w-[165px] lg:max-w-[240px] no-scrollbar"></div>
+                <div class="hidden lg:flex items-center gap-1.5 text-[9px] font-bold pl-1.5 border-l border-slate-700 whitespace-nowrap shrink-0">
+                    <span class="flex items-center gap-1 text-rose-400"><i class="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></i>TÀI(<span id="countTai">0</span>)</span>
+                    <span class="flex items-center gap-1 text-sky-400"><i class="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block"></i>XỈU(<span id="countXiu">0</span>)</span>
+                    <span class="flex items-center gap-1 text-amber-400"><i class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block"></i>BÃO(<span id="countBao">0</span>)</span>
                 </div>
-                <div id="beadRoad" class="flex items-center gap-1 py-0.5 px-0.5 overflow-x-auto max-w-[104px] sm:max-w-[150px] lg:max-w-[240px] no-scrollbar"></div>
             </div>
 
-            <!-- Nút mở Bảng Lịch Sử & Soi Cầu Chi Tiết -->
-            <button id="btnHistoryModal" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-teal-800 to-teal-950 border border-amber-500/55 text-amber-300 flex items-center justify-center text-[11px] sm:text-sm hover:brightness-125 transition shrink-0 shadow" title="Lịch sử phiên & Thống kê cầu">
+            <button id="btnHistoryModal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900/80 border border-amber-500/60 text-amber-300 flex items-center justify-center text-[11px] hover:brightness-125 transition shrink-0" title="Lịch sử phiên & Thống kê cầu">
                 📊
             </button>
         </div>
 
-        <!-- Giữa: Bát xóc đĩa & Đồng hồ đếm ngược -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <div class="shaker-wrap relative w-[64px] h-[64px] flex items-center justify-center bg-radial from-teal-900 to-slate-950 rounded-full border-2 border-amber-400/80 shadow-[0_0_15px_rgba(245,158,11,0.3),inset_0_2px_8px_rgba(0,0,0,0.9)] overflow-hidden">
+            <div class="shaker-wrap relative w-[64px] h-[64px] flex items-center justify-center bg-teal-950 rounded-full border-2 border-amber-400/85 shadow-[0_0_15px_rgba(245,158,11,0.35),inset_0_2px_8px_rgba(0,0,0,0.9)] overflow-hidden">
                 <div id="bowlDice" class="flex flex-wrap items-center justify-center gap-0.5 w-8 sm:w-12"></div>
                 <div id="shakerDome" class="shaker-dome"></div>
             </div>
 
             <div class="flex flex-col items-center">
-                <div id="timerCircle" class="timer-ring w-10 h-10 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-400 flex items-center justify-center font-display text-lg font-extrabold text-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.4)]">
+                <div id="timerCircle" class="timer-ring w-10 h-10 rounded-full bg-slate-950/90 border-2 border-amber-400 flex items-center justify-center font-display text-lg font-extrabold text-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.4)]">
                     25
                 </div>
-                <span id="phaseLabel" class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-emerald-400 leading-none mt-0.5 whitespace-nowrap">ĐẶT CƯỢC</span>
+                <span id="phaseLabel" class="text-[8px] font-bold uppercase tracking-wider text-emerald-400 leading-none mt-0.5 whitespace-nowrap">ĐẶT CƯỢC</span>
             </div>
 
-            <button id="btnSqueezeMode" class="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg sm:rounded-xl bg-gradient-to-b from-amber-500/25 to-amber-700/25 border border-amber-400 text-amber-300 font-bold text-[9px] sm:text-[10px] flex flex-col items-center justify-center leading-tight hover:brightness-125 transition active:scale-95 whitespace-nowrap shadow" title="Bật/Tắt chế độ tự tay kéo nắp bát">
+            <button id="btnSqueezeMode" class="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full bg-slate-900/80 border border-amber-400/80 text-amber-300 font-bold text-[9px] flex items-center gap-1 leading-tight hover:brightness-125 transition active:scale-95 whitespace-nowrap" title="Bật/Tắt chế độ tự tay kéo nắp bát">
                 <span>🖐️ NẶN</span>
                 <span id="squeezeStatusText" class="text-[8px] text-emerald-400 font-extrabold">BẬT</span>
             </button>
         </div>
 
-        <!-- Phải: Mã phiên & Tiền cược hiện tại -->
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            <div id="roomPlayersBadge" class="flex items-center gap-1 bg-slate-900/90 border border-amber-500/45 px-1.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl transition-transform duration-150 whitespace-nowrap shadow-inner" title="Số người chơi đang có mặt trong bàn">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]"></span>
-                <span class="text-[10px] sm:text-xs">👥</span>
-                <span id="roomPlayerCount" class="font-display text-[11px] sm:text-xs font-extrabold text-amber-300">148</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <div class="text-left bg-slate-950/80 border border-amber-400/60 px-2 py-0.5 rounded-lg whitespace-nowrap">
+                <div class="flex items-center justify-between gap-2 text-[9px] sm:text-[10px] text-amber-300 font-bold leading-tight">
+                    <span>PHIÊN ID: <span id="sessionId" class="font-mono text-white">#3567641</span></span>
+                    <span class="text-emerald-400">CƯỢC: <span id="currentTotalBet" class="font-display text-amber-300">0</span></span>
+                </div>
+                <div class="text-[7.5px] sm:text-[8.5px] font-mono text-slate-300/90 leading-tight truncate max-w-[135px] sm:max-w-[185px]">
+                    MD5: <span id="sessionMd5">99937e6c1f1a161a068c44833fe3fe2a</span>
+                </div>
             </div>
-
-            <div class="text-right bg-slate-900/90 border border-amber-500/35 px-1.5 sm:px-2 py-0.5 rounded-lg sm:rounded-xl whitespace-nowrap shadow-inner">
-                <div class="text-[9px] sm:text-[10px] text-amber-300/90 font-semibold leading-tight">PHIÊN: <span id="sessionId" class="font-mono text-white">#3567641</span></div>
-                <div class="text-[9px] sm:text-[10px] font-bold text-emerald-400 leading-tight">CƯỢC: <span id="currentTotalBet" class="font-display text-[10px] sm:text-xs text-amber-300">0</span></div>
-            </div>
-            <button id="btnSound" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-slate-800 border border-amber-500/45 text-amber-300 flex items-center justify-center text-[11px] sm:text-sm hover:bg-slate-700 transition shrink-0 shadow" title="Bật/Tắt âm thanh">
-                🔊
-            </button>
-            <button id="btnFullscreen" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-slate-800 border border-amber-500/45 text-amber-300 flex items-center justify-center text-[11px] sm:text-sm hover:bg-slate-700 transition shrink-0 shadow" title="Chế độ Toàn màn hình (Safari iOS)">
-                ⛶
-            </button>
         </div>
     </header>
 
-    <!-- TẦNG 2 & 3: KHU VỰC NGƯỜI CHƠI HAI BÊN + BÀN CƯỢC SICBO TRUNG TÂM -->
-    <main id="mainPlayArea" class="w-full max-w-7xl mx-auto flex-1 min-h-0 py-0.5 px-1 flex items-center justify-between gap-1 sm:gap-2 relative overflow-hidden">
+    <!-- TẦNG 2 & 3: NGƯỜI CHƠI HAI BÊN + BÀN CƯỢC SICBO TRUNG TÂM -->
+    <main id="mainPlayArea" class="w-full max-w-7xl mx-auto flex-1 min-h-0 py-0.5 px-0.5 flex items-center justify-between gap-0.5 relative overflow-hidden">
         
-        <!-- Cột 3 Người chơi bên Trái -->
-        <div id="leftPlayers" class="side-players-col flex flex-col justify-around h-full gap-1.5 w-20 sm:w-28 shrink-0"></div>
+        <div id="leftPlayers" class="side-players-col flex flex-col justify-around h-full gap-1 w-20 sm:w-24 shrink-0"></div>
 
-        <!-- BÀN CƯỢC SICBO TRUNG TÂM -->
+        <!-- BÀN CƯỢC SICBO TRUNG TÂM (LẤP ĐẦY TRỌN VẸN KHÔNG GIAN GIỮA 2 THANH) -->
         <div id="boardViewport" class="flex-1 h-full flex items-center justify-center overflow-hidden relative">
-            <div id="sicboBoard" class="casino-table flex items-center justify-center p-2 origin-center shrink-0">
-                <div id="sicboGridInner" class="w-[740px] flex flex-col gap-1">
+            <div id="sicboBoard" class="casino-table flex items-center justify-center origin-center shrink-0">
+                <div id="sicboGridInner" class="w-[580px] flex flex-col gap-1.5">
                     
                     <!-- HÀNG 1: XỈU | LẺ | BỘ ĐÔI | BỘ BA | CHẴN | TÀI -->
-                    <div class="row-top-cells grid grid-cols-12 gap-1 h-28 sm:h-32">
-                        <div class="bet-cell col-span-2 rounded-tl-2xl bg-gradient-to-b from-sky-950/75 to-teal-950/90" data-bet="XIU" data-odds="2">
+                    <div class="row-top-cells grid grid-cols-12 gap-1.5 h-36">
+                        <div class="bet-cell col-span-2 rounded-tl-[26px] rounded-bl-xl bg-gradient-to-b from-sky-950/80 to-teal-950/95" data-bet="XIU" data-odds="2">
                             <span class="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-cyan-200 via-sky-400 to-blue-600 drop-shadow-[0_2px_10px_rgba(56,189,248,0.75)]">XỈU</span>
                             <span class="text-xs font-extrabold text-amber-200 mt-0.5">1:2</span>
-                            <span class="text-[10px] text-sky-200/75 font-semibold">(4 - 10)</span>
+                            <span class="text-[9px] text-sky-200/75 font-semibold">(4 - 10)</span>
                         </div>
 
-                        <div class="col-span-3 flex flex-col gap-1.5">
+                        <div class="col-span-3 flex flex-col gap-1">
                             <div class="bet-cell flex-1" data-bet="LE" data-odds="2">
                                 <span class="font-display text-xl font-bold text-amber-300">LẺ</span>
                                 <span class="text-[11px] text-slate-200">1:2</span>
@@ -985,8 +801,8 @@
                                 </div>
                             </div>
 
-                            <div class="bet-cell px-1 text-center bg-teal-900/90 border-amber-400/60" data-bet="ANY_TRIPLE" data-odds="35">
-                                <span class="font-display text-[11px] leading-tight font-bold text-amber-300">BỘ BA<br>BẤT KỲ</span>
+                            <div class="bet-cell px-0.5 text-center bg-teal-900/90 border-amber-400/60" data-bet="ANY_TRIPLE" data-odds="35">
+                                <span class="font-display text-[10px] leading-tight font-bold text-amber-300">BỘ BA<br>BẤT KỲ</span>
                                 <span class="text-[11px] font-extrabold text-white mt-1">1:35</span>
                             </div>
 
@@ -1003,7 +819,7 @@
                             </div>
                         </div>
 
-                        <div class="col-span-3 flex flex-col gap-1.5">
+                        <div class="col-span-3 flex flex-col gap-1">
                             <div class="bet-cell flex-1" data-bet="CHAN" data-odds="2">
                                 <span class="font-display text-xl font-bold text-amber-300">CHẴN</span>
                                 <span class="text-[11px] text-slate-200">1:2</span>
@@ -1024,21 +840,21 @@
                             </div>
                         </div>
 
-                        <div class="bet-cell col-span-2 rounded-tr-2xl bg-gradient-to-b from-rose-950/75 to-teal-950/90" data-bet="TAI" data-odds="2">
+                        <div class="bet-cell col-span-2 rounded-tr-[26px] rounded-br-xl bg-gradient-to-b from-rose-950/80 to-teal-950/95" data-bet="TAI" data-odds="2">
                             <span class="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-rose-400 to-red-600 drop-shadow-[0_2px_10px_rgba(244,63,94,0.75)]">TÀI</span>
                             <span class="text-xs font-extrabold text-amber-200 mt-0.5">1:2</span>
-                            <span class="text-[10px] text-rose-200/75 font-semibold">(11 - 17)</span>
+                            <span class="text-[9px] text-rose-200/75 font-semibold">(11 - 17)</span>
                         </div>
                     </div>
 
                     <!-- HÀNG 2: CƯỢC TỔNG ĐIỂM (4 - 17) -->
-                    <div id="sumRow" class="row-mid-cells grid gap-1 h-12" style="grid-template-columns: repeat(14, minmax(0, 1fr));"></div>
+                    <div id="sumRow" class="row-mid-cells grid gap-1 h-16" style="grid-template-columns: repeat(14, minmax(0, 1fr));"></div>
 
-                    <!-- HÀNG 3: CƯỢC CẶP SỐ (15 CẶP) -->
-                    <div id="pairRow" class="row-mid-cells grid gap-1 h-12" style="grid-template-columns: repeat(15, minmax(0, 1fr));"></div>
+                    <!-- HÀNG 3: CƯỢC CẶP SỐ (CỘT NHÃN 1:7 Ở 2 ĐẦU TRÁI/PHẢI + 15 CẶP SỐ) -->
+                    <div id="pairRow" class="row-mid-cells grid gap-1 h-[74px]" style="grid-template-columns: 24px repeat(15, minmax(0, 1fr)) 24px;"></div>
 
                     <!-- GHI CHÚ TỶ LỆ -->
-                    <div class="flex justify-around items-center text-[9px] font-bold text-amber-300/90 tracking-wider py-0.2 bg-teal-950/60 rounded">
+                    <div class="flex justify-around items-center text-[9px] font-bold text-amber-300/90 tracking-wider py-0.5 bg-teal-950/40 rounded">
                         <span>1:2 KHI CÓ 1 VIÊN</span>
                         <span>•</span>
                         <span>1:3 KHI CÓ 2 VIÊN</span>
@@ -1047,14 +863,13 @@
                     </div>
 
                     <!-- HÀNG 4: CƯỢC ĐƠN LẺ 1 MẶT -->
-                    <div id="singleRow" class="row-bot-cells grid grid-cols-6 gap-1 h-10"></div>
+                    <div id="singleRow" class="row-bot-cells grid grid-cols-6 gap-1.5 h-14"></div>
 
                 </div>
             </div>
         </div>
 
-        <!-- Cột 3 Người chơi bên Phải -->
-        <div id="rightPlayers" class="side-players-col flex flex-col justify-around h-full gap-1.5 w-20 sm:w-28 shrink-0"></div>
+        <div id="rightPlayers" class="side-players-col flex flex-col justify-around h-full gap-1 w-20 sm:w-24 shrink-0"></div>
 
         <!-- BANNER THÔNG BÁO GIỮA BÀN -->
         <div id="centerBanner" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none">
@@ -1093,12 +908,11 @@
         </div>
     </main>
 
-    <!-- TẦNG 4: THANH ĐIỀU KHIỂN NGƯỜI CHƠI CHÍNH -->
-    <footer class="compact-footer royal-bar w-full max-w-7xl mx-auto px-2.5 py-1.5 rounded-xl sm:rounded-2xl flex items-center justify-between gap-2 shrink-0">
+    <!-- TẦNG 4: THANH ĐIỀU KHIỂN DƯỚI -->
+    <footer class="compact-footer w-full max-w-7xl mx-auto px-2 py-0.5 flex items-center justify-between gap-1.5 shrink-0">
         
-        <!-- Thông tin người chơi + Nút con mắt soi trước tương lai -->
         <div id="playerProfileBox" class="relative flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button id="btnFutureEye" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-500/40 text-slate-400 flex items-center justify-center transition active:scale-90 shrink-0" title="Xem trước tương lai (Bấm để bật/tắt)">
+            <button id="btnFutureEye" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-500/60 text-slate-300 flex items-center justify-center transition active:scale-90 shrink-0" title="Xem trước tương lai (Bấm để bật/tắt)">
                 <svg id="eyeIconClosed" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
                     <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
@@ -1120,26 +934,25 @@
             </div>
 
             <div id="playerAvatar" class="relative hidden sm:block transition-transform duration-300">
-                <div class="w-10 h-10 rounded-full avatar-ring overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500 to-rose-600 text-lg font-bold">
+                <div class="w-10 h-10 rounded-full avatar-ring overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500 to-rose-600 text-lg font-bold shadow-lg">
                     👑
                 </div>
             </div>
             <div>
-                <div class="text-[10px] font-bold text-slate-300 leading-none">Bnhupppi</div>
-                <div class="flex items-center gap-0.5 text-amber-400 font-display text-sm sm:text-lg font-extrabold leading-tight">
+                <div class="text-[10px] font-bold text-slate-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] leading-none">Bnhupppi</div>
+                <div class="flex items-center gap-0.5 text-amber-400 font-display text-sm sm:text-lg font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] leading-tight">
                     <span>$</span>
                     <span id="userBalance">10,000,000</span>
                 </div>
             </div>
         </div>
 
-        <!-- Bộ chọn Phỉnh kèm 2 nút <> -->
         <div class="flex items-center gap-1 min-w-0">
-            <button id="btnChipPrev" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-amber-500/50 text-amber-300 flex items-center justify-center font-bold text-xs shadow-md active:scale-90 transition shrink-0" title="Trượt sang trái">
+            <button id="btnChipPrev" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-amber-500/60 text-amber-300 flex items-center justify-center font-bold text-[10px] shadow-md active:scale-90 transition shrink-0" title="Trượt sang trái">
                 ◀
             </button>
 
-            <div id="chipScroller" class="flex items-center gap-1.5 sm:gap-2 py-0.5 px-1.5 overflow-x-auto no-scrollbar scroll-smooth max-w-[36vw] sm:max-w-[44vw]">
+            <div id="chipScroller" class="flex items-center gap-1.5 sm:gap-2 py-0.5 px-1 overflow-x-auto no-scrollbar scroll-smooth max-w-[34vw] sm:max-w-[42vw]">
                 <button class="chip-btn chip-1k shrink-0" data-val="1000">1K</button>
                 <button class="chip-btn chip-1k shrink-0" data-val="2000">2K</button>
                 <button class="chip-btn chip-5k shrink-0" data-val="5000">5K</button>
@@ -1158,25 +971,28 @@
                 <button class="chip-btn chip-allin shrink-0" data-val="ALL_IN" title="Cược toàn bộ số dư hiện có">ALL IN</button>
             </div>
 
-            <button id="btnChipNext" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-amber-500/50 text-amber-300 flex items-center justify-center font-bold text-xs shadow-md active:scale-90 transition shrink-0" title="Trượt sang phải">
+            <button id="btnChipNext" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-amber-500/60 text-amber-300 flex items-center justify-center font-bold text-[10px] shadow-md active:scale-90 transition shrink-0" title="Trượt sang phải">
                 ▶
             </button>
         </div>
 
-        <!-- Nút chức năng nhanh -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            <button id="btnRebet" class="px-2 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 font-bold text-[10px] sm:text-xs flex items-center gap-1 transition active:scale-95" title="Đặt lại như ván trước">
-                <span>🔄</span> <span class="hidden md:inline">ĐẶT LẠI</span>
+            <button id="btnRebet" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-400/70 text-amber-300 font-bold text-xs flex items-center justify-center transition active:scale-95" title="Đặt lại như ván trước">
+                🔄
             </button>
-            <button id="btnDouble" class="px-2.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-b from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-600 border border-yellow-200 text-slate-950 font-display font-extrabold text-xs sm:text-sm shadow-lg transition active:scale-95" title="Nhân đôi tiền cược hiện tại">
+            <button id="btnDouble" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-amber-400 to-amber-600 hover:brightness-110 border border-yellow-100 text-slate-950 font-display font-extrabold text-xs shadow-lg transition active:scale-95" title="Nhân đôi tiền cược hiện tại">
                 X2
             </button>
-            <button id="btnTopup" class="px-2 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/60 text-emerald-300 font-display font-extrabold text-[10px] sm:text-xs flex items-center justify-center transition active:scale-95 whitespace-nowrap" title="Mở cổng Nạp điểm mô phỏng">
+            <button id="btnTopup" class="px-2 py-1.5 rounded-full bg-emerald-600/35 hover:bg-emerald-600/55 border border-emerald-400/70 text-emerald-300 font-display font-extrabold text-[10px] flex items-center justify-center transition active:scale-95 whitespace-nowrap" title="Mở cổng Nạp điểm mô phỏng">
                 + NẠP
             </button>
-            <button id="btnOpenWithdraw" class="px-2 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 hover:brightness-110 border border-yellow-100 text-slate-950 font-display font-extrabold text-[10px] sm:text-xs shadow-lg transition active:scale-95 whitespace-nowrap" title="Mở giao diện Rút tiền / Két sắt / Lịch sử GD">
-                RÚT TIỀN
+            <button id="btnOpenWithdraw" class="px-2 py-1.5 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 hover:brightness-110 border border-yellow-100 text-slate-950 font-display font-extrabold text-[10px] shadow-lg transition active:scale-95 whitespace-nowrap" title="Mở giao diện Rút tiền / Két sắt / Lịch sử GD">
+                RÚT
             </button>
+            <div id="roomPlayersBadge" class="flex flex-col items-center justify-center bg-slate-900/85 border border-amber-400/65 px-2 py-0.5 rounded-full leading-none shrink-0" title="Số người chơi đang có mặt trong bàn">
+                <span class="text-[10px]">👥</span>
+                <span id="roomPlayerCount" class="font-display text-[9px] font-extrabold text-amber-300">148</span>
+            </div>
         </div>
     </footer>
 
@@ -1191,7 +1007,6 @@
                 ✕
             </button>
 
-            <!-- 4 TAB CHÍNH -->
             <div class="grid grid-cols-4 gap-1.5 sm:gap-2 px-3 sm:px-5 pt-2.5 pb-2 bg-[#1a120d] border-b border-[#5c4028] rounded-t-2xl shrink-0">
                 <button class="wallet-top-tab py-1.5 sm:py-2 rounded-full border border-[#5c4028] bg-[#2a1e17] text-[#cbb08c] font-display font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1 transition" data-wtab="NAP">
                     <span>🛒</span> <span>NẠP</span>
@@ -1331,6 +1146,11 @@
                             <button type="button" class="nap-pack-btn py-1.5 rounded-lg bg-[#2d2018] hover:bg-[#453124] border border-amber-500/50 text-amber-300 font-display font-extrabold text-xs transition active:scale-95" data-add="100000000">100M</button>
                         </div>
 
+                        <div class="flex items-center gap-2">
+                            <label class="text-[11px] text-[#d6bfa0] font-semibold shrink-0">Số tiền nạp:</label>
+                            <input id="napCustomAmountInput" type="number" min="1000" step="1000" value="5000000" placeholder="Nhập số điểm bất kỳ..." class="flex-1 bg-[#120c09] border border-[#4a3321] rounded-full px-3 py-1.5 text-xs text-amber-300 text-center font-display font-bold focus:outline-none focus:border-amber-400">
+                        </div>
+
                         <div class="flex items-center gap-3 bg-[#120c09] border border-[#4a3321] rounded-xl p-2.5">
                             <div class="w-20 h-20 bg-white rounded-lg p-1.5 shrink-0 flex flex-col items-center justify-center shadow">
                                 <svg viewBox="0 0 36 36" class="w-full h-full fill-slate-900">
@@ -1391,27 +1211,6 @@
                     <div id="walletHistoryList" class="space-y-1.5 text-xs"></div>
                 </div>
 
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL HƯỚNG DẪN FULL MÀN HÌNH SAFARI iOS -->
-    <div id="safariFsModal" class="hidden fixed inset-0 bg-black/85 z-[70] flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-slate-900 border-2 border-amber-400 rounded-2xl max-w-md w-full p-4 text-xs space-y-2.5 shadow-2xl text-slate-200">
-            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-                <h3 class="font-display text-base sm:text-lg font-extrabold text-amber-400">📱 CHƠI FULL MÀN HÌNH TRÊN SAFARI</h3>
-                <button id="closeSafariFs" class="text-slate-400 hover:text-white text-xl font-bold leading-none">&times;</button>
-            </div>
-            <p class="text-[11px] text-slate-300 leading-relaxed">
-                Apple Safari trên iPhone (như iPhone 8 Plus) chỉ ẩn hoàn toàn thanh địa chỉ web khi bạn mở dưới dạng ứng dụng màn hình chính:
-            </p>
-            <ol class="space-y-1.5 text-[11px] bg-slate-950/80 border border-amber-500/30 rounded-xl p-3 list-decimal list-inside">
-                <li>Nhấn biểu tượng <strong class="text-sky-400">Chia sẻ (Share ⬆️)</strong> ở thanh công cụ Safari.</li>
-                <li>Cuộn xuống và chọn <strong class="text-amber-300">Thêm vào MH chính (Add to Home Screen)</strong>.</li>
-                <li>Nhấn <strong class="text-emerald-400">Thêm (Add)</strong> rồi mở biểu tượng <strong>Sicbo Royal</strong> ngoài màn hình chính để chơi tràn viền 100%!</li>
-            </ol>
-            <div class="flex justify-end gap-2 pt-1">
-                <button id="okSafariFs" class="px-4 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-display font-extrabold text-xs">ĐÃ HIỂU</button>
             </div>
         </div>
     </div>
@@ -1559,13 +1358,25 @@
 
         const SINGLE_NAMES = ['MỘT', 'HAI', 'BA', 'BỐN', 'NĂM', 'SÁU'];
 
+        const RANDOM_BOT_NAMES = [
+            'Anbatokum18', 'DCUUNHACAI138', 'Sonimcnire938', 'yumaddnn88',
+            'Jjkk20serries', 'Tuongtaynhungkhong', 'Anbondeee', 'Alovuaem',
+            'Anhdadenbenem998', 'Thanggchanhm', 'Vuaxayycau', 'Vaidayanhlo29'
+        ];
+
+        function pickRandomBotNames(count) {
+            const shuffled = [...RANDOM_BOT_NAMES].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count);
+        }
+
+        const _randNames = pickRandomBotNames(6);
         const BOTS = [
-            { id: 'b1', name: 'Taidat2299', balance: 104000000, avatar: '🦊', side: 'left', style: 'high', bets: {} },
-            { id: 'b2', name: 'Thang6868', balance: 17100000, avatar: '🐯', side: 'left', style: 'grid', bets: {} },
-            { id: 'b3', name: 'Boy6789', balance: 10000000, avatar: '🐺', side: 'left', style: 'trend', bets: {} },
-            { id: 'b4', name: 'AAA115599', balance: 21380000, avatar: '🦁', side: 'right', style: 'high', bets: {} },
-            { id: 'b5', name: 'Haidang66', balance: 11500000, avatar: '🐲', side: 'right', style: 'grid', bets: {} },
-            { id: 'b6', name: 'Tuanmc999', balance: 9240000, avatar: '🦅', side: 'right', style: 'trend', bets: {} }
+            { id: 'b1', name: _randNames[0], balance: 104000000, avatar: '🦊', side: 'left', style: 'high', bets: {} },
+            { id: 'b2', name: _randNames[1], balance: 17100000, avatar: '🐯', side: 'left', style: 'grid', bets: {} },
+            { id: 'b3', name: _randNames[2], balance: 10000000, avatar: '🐺', side: 'left', style: 'trend', bets: {} },
+            { id: 'b4', name: _randNames[3], balance: 21380000, avatar: '🦁', side: 'right', style: 'high', bets: {} },
+            { id: 'b5', name: _randNames[4], balance: 11500000, avatar: '🐲', side: 'right', style: 'grid', bets: {} },
+            { id: 'b6', name: _randNames[5], balance: 9240000, avatar: '🦅', side: 'right', style: 'trend', bets: {} }
         ];
 
         const state = {
@@ -1582,6 +1393,7 @@
             squeezeEnabled: true,
             futureEyeOpen: false,
             pendingDice: [1, 1, 1],
+            forcedNextOutcome: null,
             squeezeTimer: null,
             roundResolved: false,
             rutMethod: 'BANK',
@@ -1601,6 +1413,39 @@
                 { dice: [6, 2, 1], sum: 9, type: 'XIU' }
             ]
         };
+
+        function generateRiggedOrRandomDice(forcedType) {
+            if (forcedType === 'BAO') {
+                const face = Math.floor(Math.random() * 6) + 1;
+                return [face, face, face];
+            }
+            if (forcedType === 'TAI') {
+                while (true) {
+                    const d1 = Math.floor(Math.random() * 6) + 1;
+                    const d2 = Math.floor(Math.random() * 6) + 1;
+                    const d3 = Math.floor(Math.random() * 6) + 1;
+                    const sum = d1 + d2 + d3;
+                    const isTriple = (d1 === d2 && d2 === d3);
+                    if (!isTriple && sum >= 11 && sum <= 17) return [d1, d2, d3];
+                }
+            }
+            if (forcedType === 'XIU') {
+                while (true) {
+                    const d1 = Math.floor(Math.random() * 6) + 1;
+                    const d2 = Math.floor(Math.random() * 6) + 1;
+                    const d3 = Math.floor(Math.random() * 6) + 1;
+                    const sum = d1 + d2 + d3;
+                    const isTriple = (d1 === d2 && d2 === d3);
+                    if (!isTriple && sum >= 4 && sum <= 10) return [d1, d2, d3];
+                }
+            }
+            return [
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1
+            ];
+        }
+
         function createDiceHTML(val, sizeMode = false) {
             const pipMap = {
                 1: [4],
@@ -1629,19 +1474,48 @@
             return num.toLocaleString('en-US');
         }
 
+        function formatPoolCompact(num) {
+            if (num >= 1000000) {
+                const whole = Math.floor(num / 1000000);
+                const tenths = Math.floor((num % 1000000) / 100000);
+                return tenths > 0 ? `${whole}M.${tenths}` : `${whole}M`;
+            }
+            if (num >= 1000) return `${Math.floor(num / 1000)}K`;
+            return String(num);
+        }
+
+        function triggerSecond20SecretGlint() {
+            const [d1, d2, d3] = state.pendingDice;
+            const sum = d1 + d2 + d3;
+            const isTriple = (d1 === d2 && d2 === d3);
+            const targetAvatar = isTriple ? '🐲' : (sum >= 11 ? '🦊' : '🐯');
+
+            const bot = BOTS.find(b => b.avatar === targetAvatar);
+            if (!bot) return;
+            const ringEl = document.querySelector(`#bot-${bot.id} .bot-avatar-circle`);
+            if (!ringEl) return;
+
+            ringEl.classList.remove('avatar-secret-glint');
+            void ringEl.offsetWidth;
+            ringEl.classList.add('avatar-secret-glint');
+            setTimeout(() => ringEl.classList.remove('avatar-secret-glint'), 520);
+        }
+
         function fitBoardToScreen() {
             const viewport = document.getElementById('boardViewport');
             const board = document.getElementById('sicboBoard');
             if (!viewport || !board) return;
 
             board.style.transform = 'scale(1)';
-            const availW = viewport.clientWidth - 4;
-            const availH = viewport.clientHeight - 4;
+            const availW = viewport.clientWidth;
+            const availH = viewport.clientHeight;
             const boardW = board.offsetWidth;
             const boardH = board.offsetHeight;
 
             if (boardW > 0 && boardH > 0 && availW > 0 && availH > 0) {
-                const scale = Math.min(availW / boardW, availH / boardH, 1.15);
+                const scaleX = availW / boardW;
+                const scaleY = availH / boardH;
+                const scale = Math.min(scaleX, scaleY, 1.45);
                 board.style.transform = `scale(${scale.toFixed(4)})`;
             }
         }
@@ -1683,10 +1557,12 @@
             }
         }
 
-        // Cache DOM các ô cược để truy xuất O(1) thay vì querySelectorAll liên tục
         const cellMap = new Map();
         let activeFlyingChips = 0;
-        const MAX_FLYING_CHIPS = 10;
+        const MAX_FLYING_CHIPS = 20;
+        let botRushTimer = null;
+        let botRushTimer2 = null;
+        let crowdRushTimer = null;
 
         function getBetCell(betKey) {
             let cell = cellMap.get(betKey);
@@ -1720,6 +1596,11 @@
 
             const pairRow = document.getElementById('pairRow');
             pairRow.innerHTML = '';
+            const leftRatio = document.createElement('div');
+            leftRatio.className = 'rounded-lg bg-teal-950/75 border border-amber-500/30 flex items-center justify-center font-display text-[10px] font-extrabold text-amber-300';
+            leftRatio.textContent = '1:7';
+            pairRow.appendChild(leftRatio);
+
             PAIRS.forEach(([a, b]) => {
                 const cell = document.createElement('div');
                 cell.className = 'bet-cell py-1';
@@ -1733,6 +1614,11 @@
                 `;
                 pairRow.appendChild(cell);
             });
+
+            const rightRatio = document.createElement('div');
+            rightRatio.className = 'rounded-lg bg-teal-950/75 border border-amber-500/30 flex items-center justify-center font-display text-[10px] font-extrabold text-amber-300';
+            rightRatio.textContent = '1:7';
+            pairRow.appendChild(rightRatio);
 
             const singleRow = document.getElementById('singleRow');
             singleRow.innerHTML = '';
@@ -1763,36 +1649,52 @@
             leftEl.innerHTML = '';
             rightEl.innerHTML = '';
 
+            const secretMap = {
+                '🦊': 'TAI',
+                '🐯': 'XIU',
+                '🐲': 'BAO'
+            };
+
             BOTS.forEach(bot => {
                 const card = document.createElement('div');
                 card.id = `bot-${bot.id}`;
-                card.className = 'bot-card relative flex flex-col items-center bg-slate-900/85 border border-amber-500/35 rounded-2xl p-1.5 sm:p-2 transition-transform';
+                card.className = 'bot-card relative flex flex-col items-center bg-transparent p-0.5 transition-transform';
                 card.innerHTML = `
-                    <div class="bot-avatar-circle w-10 h-10 rounded-full avatar-ring flex items-center justify-center text-lg sm:text-xl shadow-md">
+                    <div class="bot-avatar-circle w-10 h-10 sm:w-11 sm:h-11 rounded-full avatar-ring flex items-center justify-center text-lg sm:text-xl shadow-lg cursor-pointer">
                         ${bot.avatar}
                     </div>
-                    <div class="bot-name-text text-[10px] sm:text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">${bot.name}</div>
-                    <div id="bot-bal-${bot.id}" class="bot-bal-text text-[10px] sm:text-[11px] font-display font-bold text-amber-400">$ ${formatMoney(bot.balance)}</div>
+                    <div class="bot-name-text text-[9px] sm:text-[10px] font-bold text-slate-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] truncate w-full text-center mt-0.5">${bot.name}</div>
+                    <div id="bot-bal-${bot.id}" class="bot-bal-text text-[9px] sm:text-[10px] font-display font-extrabold text-amber-400 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">$ ${formatMoney(bot.balance)}</div>
                 `;
+
+                const targetOutcome = secretMap[bot.avatar];
+                if (targetOutcome) {
+                    let tapCount = 0;
+                    let tapResetTimer = null;
+                    const avatarEl = card.querySelector('.bot-avatar-circle');
+                    avatarEl.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        tapCount++;
+                        clearTimeout(tapResetTimer);
+                        if (tapCount >= 3) {
+                            tapCount = 0;
+                            if (state.phase === 'BETTING' || state.phase === 'SHAKING') {
+                                state.pendingDice = generateRiggedOrRandomDice(targetOutcome);
+                                updateFuturePreviewUI();
+                            } else {
+                                state.forcedNextOutcome = targetOutcome;
+                            }
+                        } else {
+                            tapResetTimer = setTimeout(() => {
+                                tapCount = 0;
+                            }, 900);
+                        }
+                    });
+                }
+
                 if (bot.side === 'left') leftEl.appendChild(card);
                 else rightEl.appendChild(card);
             });
-        }
-
-        function updateBotBalanceUI(bot, deltaAmount = 0) {
-            const balEl = document.getElementById(`bot-bal-${bot.id}`);
-            const cardEl = document.getElementById(`bot-${bot.id}`);
-            if (balEl) {
-                balEl.textContent = `$ ${formatMoney(bot.balance)}`;
-            }
-            if (cardEl && deltaAmount !== 0) {
-                const popup = document.createElement('div');
-                const isWin = deltaAmount > 0;
-                popup.className = `bot-delta-popup ${isWin ? 'bg-emerald-500 text-slate-950 border border-white' : 'bg-rose-600/90 text-white border border-rose-200'}`;
-                popup.textContent = `${isWin ? '+' : '-'}$${formatMoney(Math.abs(deltaAmount))}`;
-                cardEl.appendChild(popup);
-                setTimeout(() => popup.remove(), 1850);
-            }
         }
 
         function renderHistory() {
@@ -1810,7 +1712,7 @@
             let tai = 0, xiu = 0, bao = 0;
             beadRoad.innerHTML = '';
 
-            state.history.slice(-16).forEach((item, idx, arr) => {
+            state.history.slice(-14).forEach((item, idx, arr) => {
                 if (item.type === 'TAI') tai++;
                 else if (item.type === 'XIU') xiu++;
                 else bao++;
@@ -1827,44 +1729,40 @@
             document.getElementById('countTai').textContent = tai;
             document.getElementById('countXiu').textContent = xiu;
             document.getElementById('countBao').textContent = bao;
-            beadRoad.scrollLeft = beadRoad.scrollWidth;
         }
 
-        function renderHistoryDetailModal() {
+        function openHistoryModal() {
+            const modal = document.getElementById('historyModal');
             const listEl = document.getElementById('historyDetailList');
-            if (!listEl) return;
-
             let tai = 0, xiu = 0, bao = 0;
-            state.history.forEach(item => {
-                if (item.type === 'TAI') tai++;
-                else if (item.type === 'XIU') xiu++;
+            state.history.forEach(h => {
+                if (h.type === 'TAI') tai++;
+                else if (h.type === 'XIU') xiu++;
                 else bao++;
             });
-
             document.getElementById('modalStatTai').textContent = tai;
             document.getElementById('modalStatXiu').textContent = xiu;
             document.getElementById('modalStatBao').textContent = bao;
 
-            listEl.innerHTML = '';
-            [...state.history].reverse().forEach((item, idx) => {
+            listEl.innerHTML = [...state.history].reverse().map((item, idx) => {
                 const sessionNum = state.sessionId - idx - 1;
-                const badgeClass = item.type === 'TAI'
-                    ? 'bg-rose-500/20 text-rose-400 border-rose-500/50'
-                    : (item.type === 'XIU' ? 'bg-sky-500/20 text-sky-400 border-sky-500/50' : 'bg-amber-500/20 text-amber-300 border-amber-500/50');
+                const badgeCls = item.type === 'TAI'
+                    ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                    : (item.type === 'XIU'
+                        ? 'bg-sky-500/20 text-sky-400 border-sky-500/40'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40');
                 const label = item.type === 'TAI' ? 'TÀI' : (item.type === 'XIU' ? 'XỈU' : 'BÃO');
-
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between bg-slate-800/80 border border-slate-700/80 rounded-xl px-3 py-1.5';
-                row.innerHTML = `
-                    <span class="font-mono text-[11px] text-slate-400">#${sessionNum}</span>
-                    <div class="flex items-center gap-1">
-                        ${item.dice.map(d => createDiceHTML(d, false)).join('')}
+                return `
+                    <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-1.5">
+                        <span class="font-mono text-[11px] text-slate-400">#${sessionNum}</span>
+                        <div class="flex items-center gap-1">${item.dice.map(d => createDiceHTML(d, false)).join('')}</div>
+                        <span class="font-display font-extrabold text-amber-300 text-xs">${item.sum} ĐIỂM</span>
+                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${badgeCls}">${label}</span>
                     </div>
-                    <span class="font-display font-extrabold text-sm text-white">${item.sum} điểm</span>
-                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${badgeClass}">${label}</span>
                 `;
-                listEl.appendChild(row);
-            });
+            }).join('');
+
+            modal.classList.remove('hidden');
         }
 
         function attachBetListeners() {
@@ -1875,8 +1773,7 @@
                         return;
                     }
                     const betKey = cell.dataset.bet;
-                    const amountToBet = state.selectedChip === 'ALL_IN' ? state.balance : state.selectedChip;
-                    placeUserBet(betKey, amountToBet);
+                    placeUserBet(betKey, state.selectedChip);
                 });
             });
 
@@ -1892,12 +1789,12 @@
 
             const chipScroller = document.getElementById('chipScroller');
             document.getElementById('btnChipPrev').addEventListener('click', () => {
-                chipScroller.scrollBy({ left: -160, behavior: 'smooth' });
-                SoundFX.tick(false);
+                chipScroller.scrollBy({ left: -140, behavior: 'smooth' });
+                SoundFX.chip();
             });
             document.getElementById('btnChipNext').addEventListener('click', () => {
-                chipScroller.scrollBy({ left: 160, behavior: 'smooth' });
-                SoundFX.tick(false);
+                chipScroller.scrollBy({ left: 140, behavior: 'smooth' });
+                SoundFX.chip();
             });
 
             document.getElementById('btnRebet').addEventListener('click', () => {
@@ -1924,481 +1821,466 @@
                 entries.forEach(([key, val]) => placeUserBet(key, val));
             });
 
-            document.getElementById('btnSound').addEventListener('click', (e) => {
-                SoundFX.enabled = !SoundFX.enabled;
-                e.target.textContent = SoundFX.enabled ? '🔊' : '🔇';
-            });
-
-            const safariFsModal = document.getElementById('safariFsModal');
-            document.getElementById('btnFullscreen').addEventListener('click', async () => {
-                const docEl = document.documentElement;
-                try {
-                    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-                        if (docEl.requestFullscreen) {
-                            await docEl.requestFullscreen();
-                            setTimeout(fitBoardToScreen, 100);
-                            return;
-                        } else if (docEl.webkitRequestFullscreen) {
-                            docEl.webkitRequestFullscreen();
-                            setTimeout(fitBoardToScreen, 100);
-                            return;
-                        }
-                    } else {
-                        if (document.exitFullscreen) await document.exitFullscreen();
-                        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-                        setTimeout(fitBoardToScreen, 100);
-                        return;
-                    }
-                } catch (e) {}
-                // Fallback cho iPhone Safari (không hỗ trợ Fullscreen API trên tab thường)
-                safariFsModal.classList.remove('hidden');
-            });
-            document.getElementById('closeSafariFs').onclick = () => safariFsModal.classList.add('hidden');
-            document.getElementById('okSafariFs').onclick = () => safariFsModal.classList.add('hidden');
-
             document.getElementById('btnSqueezeMode').addEventListener('click', () => {
                 state.squeezeEnabled = !state.squeezeEnabled;
                 const statusEl = document.getElementById('squeezeStatusText');
-                const btnEl = document.getElementById('btnSqueezeMode');
-                if (state.squeezeEnabled) {
-                    statusEl.textContent = 'BẬT';
-                    statusEl.className = 'text-[8px] text-emerald-400 font-extrabold';
-                    btnEl.classList.add('border-amber-400', 'bg-amber-500/20');
-                    btnEl.classList.remove('border-slate-600', 'bg-slate-800/70');
-                } else {
-                    statusEl.textContent = 'TẮT';
-                    statusEl.className = 'text-[8px] text-slate-400 font-extrabold';
-                    btnEl.classList.remove('border-amber-400', 'bg-amber-500/20');
-                    btnEl.classList.add('border-slate-600', 'bg-slate-800/70');
-                }
+                statusEl.textContent = state.squeezeEnabled ? 'BẬT' : 'TẮT';
+                statusEl.className = state.squeezeEnabled ? 'text-[8px] text-emerald-400 font-extrabold' : 'text-[8px] text-slate-400 font-extrabold';
                 SoundFX.chip();
+                showBanner(
+                    state.squeezeEnabled ? 'ĐÃ BẬT NẶN BÁT' : 'ĐÃ TẮT NẶN BÁT',
+                    state.squeezeEnabled ? 'Tự tay kéo nắp bát khi hết giờ' : 'Tự động mở bát khi hết giờ',
+                    1100
+                );
+            });
+
+            document.getElementById('btnRevealNow').addEventListener('click', () => {
+                finishSqueezeAndReveal();
             });
 
             document.getElementById('btnFutureEye').addEventListener('click', () => {
                 state.futureEyeOpen = !state.futureEyeOpen;
                 updateFuturePreviewUI();
-                SoundFX.tick(state.futureEyeOpen);
+                SoundFX.chip();
             });
 
             const modal = document.getElementById('rulesModal');
-            const btnRules = document.getElementById('btnRules');
-            const closeRules = document.getElementById('closeRules');
-            const okRules = document.getElementById('okRules');
-            if (modal && btnRules) btnRules.onclick = () => modal.classList.remove('hidden');
-            if (modal && closeRules) closeRules.onclick = () => modal.classList.add('hidden');
-            if (modal && okRules) okRules.onclick = () => modal.classList.add('hidden');
+            document.getElementById('btnRules').onclick = () => modal.classList.remove('hidden');
+            document.getElementById('closeRules').onclick = () => modal.classList.add('hidden');
+            document.getElementById('okRules').onclick = () => modal.classList.add('hidden');
 
-            const histModal = document.getElementById('historyModal');
-            const openHistModal = () => {
-                renderHistoryDetailModal();
-                histModal.classList.remove('hidden');
-            };
-            document.getElementById('btnHistoryModal').onclick = openHistModal;
-            document.getElementById('beadRoadBox').onclick = openHistModal;
-            document.getElementById('closeHistoryModal').onclick = () => histModal.classList.add('hidden');
+            const hModal = document.getElementById('historyModal');
+            document.getElementById('btnHistoryModal').onclick = () => openHistoryModal();
+            document.getElementById('beadRoadBox').onclick = () => openHistoryModal();
+            document.getElementById('closeHistoryModal').onclick = () => hModal.classList.add('hidden');
         }
 
-        function pushTxToast(title, sub, isSuccess = true) {
+        function showTxToast(title, desc, tone = 'emerald') {
             const container = document.getElementById('txToastContainer');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = `pointer-events-auto rounded-xl border px-3 py-2 shadow-2xl backdrop-blur-md transition-all duration-300 ${
-                isSuccess
-                    ? 'bg-emerald-950/95 border-emerald-400 text-emerald-100'
-                    : 'bg-amber-950/95 border-amber-400 text-amber-100'
-            }`;
+            const palette = tone === 'emerald'
+                ? 'bg-emerald-950/95 border-emerald-400 text-emerald-200'
+                : (tone === 'amber'
+                    ? 'bg-amber-950/95 border-amber-400 text-amber-200'
+                    : 'bg-rose-950/95 border-rose-400 text-rose-200');
+            toast.className = `pointer-events-auto rounded-xl border px-3 py-2 shadow-2xl text-[11px] transition-all duration-300 ${palette}`;
             toast.innerHTML = `
-                <div class="flex items-center gap-2">
-                    <span class="text-base">${isSuccess ? '✅' : '⏳'}</span>
-                    <div class="min-w-0">
-                        <div class="font-display font-extrabold text-xs truncate">${title}</div>
-                        <div class="text-[10px] opacity-90 truncate">${sub}</div>
-                    </div>
-                </div>
+                <div class="font-display font-extrabold text-xs">${title}</div>
+                <div class="opacity-90 mt-0.5">${desc}</div>
             `;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateX(20px)';
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3200);
         }
 
-        function refreshWalletBalances() {
+        function setWithdrawInlineNotice(type, title, desc, badgeText) {
+            const box = document.getElementById('withdrawInlineNotice');
+            if (!box) return;
+            box.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-400/70', 'text-emerald-200', 'bg-rose-950/80', 'border-rose-400/70', 'text-rose-200');
+            const iconEl = document.getElementById('withdrawNoticeIcon');
+            const badgeEl = document.getElementById('withdrawNoticeBadge');
+            if (type === 'success') {
+                box.classList.add('bg-emerald-950/80', 'border-emerald-400/70', 'text-emerald-200');
+                iconEl.textContent = '✅';
+                badgeEl.className = 'px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 bg-emerald-500 text-slate-950';
+            } else {
+                box.classList.add('bg-rose-950/80', 'border-rose-400/70', 'text-rose-200');
+                iconEl.textContent = '⚠️';
+                badgeEl.className = 'px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 bg-rose-500 text-white';
+            }
+            document.getElementById('withdrawNoticeTitle').textContent = title;
+            document.getElementById('withdrawNoticeDesc').textContent = desc;
+            badgeEl.textContent = badgeText;
+        }
+
+        function openWalletTab(tabName) {
+            const wModal = document.getElementById('walletModal');
+            wModal.classList.remove('hidden');
+            document.querySelectorAll('.wallet-top-tab').forEach(btn => {
+                const isTarget = btn.dataset.wtab === tabName;
+                btn.className = isTarget
+                    ? 'wallet-top-tab active py-1.5 sm:py-2 rounded-full border-2 border-[#fde047] bg-gradient-to-b from-[#d49b54] to-[#8c5828] text-white font-display font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1 shadow-[0_0_12px_rgba(212,155,84,0.6)] transition'
+                    : 'wallet-top-tab py-1.5 sm:py-2 rounded-full border border-[#5c4028] bg-[#2a1e17] text-[#cbb08c] font-display font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1 transition';
+            });
+            document.querySelectorAll('.wallet-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`wpanel-${tabName}`);
+            if (panel) panel.classList.remove('hidden');
+            refreshWalletUI();
+        }
+
+        function refreshWalletUI() {
             const availEl = document.getElementById('walletAvailBal');
             const outerEl = document.getElementById('safeOuterBal');
             const innerEl = document.getElementById('safeInnerBal');
             if (availEl) availEl.textContent = `$${state.balance.toLocaleString('en-US')}`;
             if (outerEl) outerEl.textContent = `$${state.balance.toLocaleString('en-US')}`;
             if (innerEl) innerEl.textContent = `$${state.safeBalance.toLocaleString('en-US')}`;
-            renderWalletTransactions();
-        }
 
-        function renderWalletTransactions() {
-            const listEl = document.getElementById('walletHistoryList');
-            if (!listEl) return;
-            listEl.innerHTML = '';
-            [...state.walletTransactions].reverse().forEach(tx => {
-                const isPos = tx.amount >= 0;
-                const isPending = tx.status === 'Đang duyệt...';
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between bg-[#120c09] border border-[#3d291a] rounded-xl px-3 py-2';
-                row.innerHTML = `
-                    <div>
-                        <div class="font-display font-bold text-amber-200">${tx.type} <span class="text-[10px] text-[#a88b68] font-mono">(${tx.id})</span></div>
-                        <div class="text-[10px] text-[#cbb08c]">${tx.detail} • ${tx.time}</div>
-                    </div>
-                    <div class="text-right">
-                        <div class="font-display font-extrabold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">${isPos ? '+' : '-'}$${Math.abs(tx.amount).toLocaleString('en-US')}</div>
-                        <div class="text-[9px] font-bold ${isPending ? 'text-amber-400 animate-pulse' : 'text-emerald-400'}">${tx.status}</div>
-                    </div>
-                `;
-                listEl.appendChild(row);
-            });
-        }
-
-        function showWithdrawNotice(type, title, desc, badgeText) {
-            const box = document.getElementById('withdrawInlineNotice');
-            if (!box) return;
-            const iconEl = document.getElementById('withdrawNoticeIcon');
-            const titleEl = document.getElementById('withdrawNoticeTitle');
-            const descEl = document.getElementById('withdrawNoticeDesc');
-            const badgeEl = document.getElementById('withdrawNoticeBadge');
-
-            box.classList.remove('hidden', 'bg-rose-950/90', 'border-rose-500', 'text-rose-200', 'bg-emerald-950/90', 'border-emerald-400', 'text-emerald-200');
-            badgeEl.classList.remove('bg-rose-600', 'text-white', 'bg-emerald-500', 'text-slate-950');
-
-            if (type === 'error') {
-                box.classList.add('bg-rose-950/90', 'border-rose-500', 'text-rose-200');
-                badgeEl.classList.add('bg-rose-600', 'text-white');
-                iconEl.textContent = '⚠️';
-            } else {
-                box.classList.add('bg-emerald-950/90', 'border-emerald-400', 'text-emerald-200');
-                badgeEl.classList.add('bg-emerald-500', 'text-slate-950');
-                iconEl.textContent = '✅';
+            const histEl = document.getElementById('walletHistoryList');
+            if (histEl) {
+                histEl.innerHTML = state.walletTransactions.map(tx => {
+                    const isPositive = tx.amount > 0;
+                    const amtColor = isPositive ? 'text-emerald-400' : 'text-rose-400';
+                    const sign = isPositive ? '+' : '-';
+                    const statusColor = tx.status === 'Đang duyệt' ? 'text-amber-300' : 'text-emerald-400';
+                    return `
+                        <div class="flex items-center justify-between bg-[#120c09] border border-[#3d291a] rounded-lg px-2.5 py-1.5">
+                            <div>
+                                <div class="font-bold text-[#f3e5d0]">${tx.type} <span class="text-[10px] text-[#a88b68] font-mono">(${tx.id})</span></div>
+                                <div class="text-[10px] text-[#a88b68]">${tx.time} • ${tx.detail}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-display font-extrabold ${amtColor}">${sign}$${Math.abs(tx.amount).toLocaleString('en-US')}</div>
+                                <div class="text-[9px] font-bold ${statusColor}">● ${tx.status}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
-
-            titleEl.textContent = title;
-            descEl.textContent = desc;
-            badgeEl.textContent = badgeText;
         }
 
         function setupWalletUI() {
-            const walletModal = document.getElementById('walletModal');
-            if (!walletModal) return;
+            const wModal = document.getElementById('walletModal');
+            const receiptModal = document.getElementById('withdrawReceiptModal');
 
-            const openWalletAtTab = (tabKey) => {
-                refreshWalletBalances();
-                walletModal.classList.remove('hidden');
-                const targetTabBtn = document.querySelector(`.wallet-top-tab[data-wtab="${tabKey}"]`);
-                if (targetTabBtn) targetTabBtn.click();
-            };
-
-            const btnOpenWithdraw = document.getElementById('btnOpenWithdraw');
-            const btnTopup = document.getElementById('btnTopup');
-            const closeWalletModal = document.getElementById('closeWalletModal');
-
-            if (btnOpenWithdraw) btnOpenWithdraw.addEventListener('click', () => openWalletAtTab('RUT'));
-            if (btnTopup) btnTopup.addEventListener('click', () => openWalletAtTab('NAP'));
-            if (closeWalletModal) closeWalletModal.addEventListener('click', () => walletModal.classList.add('hidden'));
+            document.getElementById('btnOpenWithdraw').addEventListener('click', () => {
+                const noticeBox = document.getElementById('withdrawInlineNotice');
+                if (noticeBox) noticeBox.classList.add('hidden');
+                openWalletTab('RUT');
+                SoundFX.chip();
+            });
+            document.getElementById('btnTopup').addEventListener('click', () => {
+                openWalletTab('NAP');
+                SoundFX.chip();
+            });
+            document.getElementById('closeWalletModal').addEventListener('click', () => {
+                wModal.classList.add('hidden');
+            });
+            document.getElementById('btnCloseReceipt').addEventListener('click', () => {
+                receiptModal.classList.add('hidden');
+            });
 
             document.querySelectorAll('.wallet-top-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
-                    document.querySelectorAll('.wallet-top-tab').forEach(t => {
-                        t.classList.remove('active', 'border-2', 'border-[#fde047]', 'bg-gradient-to-b', 'from-[#d49b54]', 'to-[#8c5828]', 'text-white', 'font-extrabold', 'shadow-[0_0_12px_rgba(212,155,84,0.6)]');
-                        t.classList.add('border', 'border-[#5c4028]', 'bg-[#2a1e17]', 'text-[#cbb08c]', 'font-bold');
-                    });
-                    tab.classList.remove('border', 'border-[#5c4028]', 'bg-[#2a1e17]', 'text-[#cbb08c]', 'font-bold');
-                    tab.classList.add('active', 'border-2', 'border-[#fde047]', 'bg-gradient-to-b', 'from-[#d49b54]', 'to-[#8c5828]', 'text-white', 'font-extrabold', 'shadow-[0_0_12px_rgba(212,155,84,0.6)]');
-
-                    const target = tab.dataset.wtab;
-                    document.querySelectorAll('.wallet-panel').forEach(p => p.classList.add('hidden'));
-                    const panel = document.getElementById(`wpanel-${target}`);
-                    if (panel) panel.classList.remove('hidden');
-                    refreshWalletBalances();
+                    openWalletTab(tab.dataset.wtab);
+                    SoundFX.chip();
                 });
             });
 
             document.querySelectorAll('.rut-method-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('.rut-method-btn').forEach(b => {
-                        b.classList.remove('active', 'border-2', 'border-[#fde047]', 'bg-gradient-to-r', 'from-[#c78d46]', 'to-[#8c5828]', 'text-white', 'font-extrabold', 'shadow-md');
-                        b.classList.add('border', 'border-[#5c4028]', 'bg-[#2d2018]', 'text-[#d6bfa0]', 'font-bold');
-                    });
-                    btn.classList.remove('border', 'border-[#5c4028]', 'bg-[#2d2018]', 'text-[#d6bfa0]', 'font-bold');
-                    btn.classList.add('active', 'border-2', 'border-[#fde047]', 'bg-gradient-to-r', 'from-[#c78d46]', 'to-[#8c5828]', 'text-white', 'font-extrabold', 'shadow-md');
-
                     state.rutMethod = btn.dataset.method;
+                    document.querySelectorAll('.rut-method-btn').forEach(b => {
+                        const active = b.dataset.method === state.rutMethod;
+                        b.className = active
+                            ? 'rut-method-btn active relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border-2 border-[#fde047] bg-gradient-to-r from-[#c78d46] to-[#8c5828] text-white font-display font-extrabold text-[11px] sm:text-xs text-center shadow-md transition'
+                            : 'rut-method-btn relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border border-[#5c4028] bg-[#2d2018] text-[#d6bfa0] font-display font-bold text-[11px] sm:text-xs text-center transition';
+                    });
                     document.getElementById('rutFormBank').classList.toggle('hidden', state.rutMethod !== 'BANK');
                     document.getElementById('rutFormCrypto').classList.toggle('hidden', state.rutMethod !== 'CRYPTO');
                     document.getElementById('rutFormCard').classList.toggle('hidden', state.rutMethod !== 'CARD');
+                    SoundFX.chip();
                 });
             });
 
             document.querySelectorAll('.rut-quick-amt').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const val = btn.dataset.amt === 'ALL' ? state.balance : Number(btn.dataset.amt);
-                    document.getElementById('rutAmountInput').value = val;
+                    const input = document.getElementById('rutAmountInput');
+                    input.value = btn.dataset.amt === 'ALL' ? state.balance : Number(btn.dataset.amt);
                     SoundFX.chip();
                 });
             });
 
             document.getElementById('btnSubmitWithdraw').addEventListener('click', () => {
-                const amt = Number(document.getElementById('rutAmountInput').value || 0);
-                if (amt < 50000) {
-                    showWithdrawNotice('error', 'SỐ TIỀN RÚT KHÔNG HỢP LỆ', 'Mức rút tối thiểu là $50,000!', 'LỖI');
+                const rawAmt = Number(document.getElementById('rutAmountInput').value);
+                if (!rawAmt || rawAmt < 50000) {
+                    setWithdrawInlineNotice('error', 'SỐ TIỀN CHƯA HỢP LỆ', 'Vui lòng nhập mức rút tối thiểu $50,000.', 'LỖI');
                     return;
                 }
-                if (amt > state.balance) {
-                    showWithdrawNotice('error', 'SỐ DƯ KHÔNG ĐỦ', `Bạn chỉ có tối đa $${state.balance.toLocaleString('en-US')} khả dụng.`, 'THIẾU VỐN');
+                if (rawAmt > state.balance) {
+                    setWithdrawInlineNotice('error', 'SỐ DƯ KHÔNG ĐỦ', `Số dư hiện có chỉ còn $${state.balance.toLocaleString('en-US')}.`, 'THIẾU VỐN');
                     return;
                 }
 
-                state.balance -= amt;
+                state.balance -= rawAmt;
                 updateMoneyUI();
-                refreshWalletBalances();
-
-                let detailStr = 'VPbank (****** 228)';
-                if (state.rutMethod === 'BANK') {
-                    const bank = document.getElementById('rutBankName').value;
-                    const acc = document.getElementById('rutBankAcc').value || '****** 228';
-                    detailStr = `${bank} (${acc})`;
-                } else if (state.rutMethod === 'CRYPTO') {
-                    detailStr = 'USDT TRC20 (Nhanh)';
-                } else {
-                    detailStr = `Thẻ ${document.getElementById('rutCardTelco').value}`;
-                }
-
-                const now = new Date();
-                const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+                const nowStr = new Date().toTimeString().slice(0, 8);
                 const txCode = `WD${Math.floor(100000 + Math.random() * 900000)}`;
+                const methodLabel = state.rutMethod === 'BANK'
+                    ? `${document.getElementById('rutBankName').value} (${document.getElementById('rutBankAcc').value})`
+                    : (state.rutMethod === 'CRYPTO' ? 'USDT TRC20' : `Thẻ ${document.getElementById('rutCardTelco').value}`);
 
                 const txRecord = {
                     id: txCode,
-                    time: timeStr,
+                    time: nowStr,
                     type: 'RÚT TIỀN',
-                    detail: detailStr,
-                    amount: -amt,
-                    status: 'Đang duyệt...'
+                    detail: methodLabel,
+                    amount: -rawAmt,
+                    status: 'Đang duyệt'
                 };
-                state.walletTransactions.push(txRecord);
-
+                state.walletTransactions.unshift(txRecord);
                 document.getElementById('rutAmountInput').value = '';
+                refreshWalletUI();
                 SoundFX.chip();
 
-                showWithdrawNotice(
+                setWithdrawInlineNotice(
                     'success',
-                    `ĐANG DUYỆT LỆNH -$${amt.toLocaleString('en-US')}`,
-                    `Chuyển tới ${detailStr} • Mã #${txCode}`,
-                    'ĐANG XỬ LÝ'
+                    `ĐÃ GỬI LỆNH RÚT -$${rawAmt.toLocaleString('en-US')}`,
+                    `Đang chuyển qua ${methodLabel}...`,
+                    'ĐANG DUYỆT'
                 );
-                pushTxToast(`Đang duyệt rút -$${amt.toLocaleString('en-US')}`, `${detailStr} (#${txCode})`, false);
+                showTxToast('⏳ ĐANG XỬ LÝ LỆNH RÚT', `Mã #${txCode} • -$${rawAmt.toLocaleString('en-US')}`, 'amber');
 
                 setTimeout(() => {
                     txRecord.status = 'Hoàn tất';
-                    renderWalletTransactions();
+                    refreshWalletUI();
                     SoundFX.win();
-                    pushTxToast(`Rút tiền hoàn tất -$${amt.toLocaleString('en-US')}`, `Đã chuyển về ${detailStr}`, true);
+                    setWithdrawInlineNotice(
+                        'success',
+                        `RÚT THÀNH CÔNG -$${rawAmt.toLocaleString('en-US')}`,
+                        `Đã hoàn tất giao dịch qua ${methodLabel}`,
+                        'HOÀN TẤT'
+                    );
+                    showTxToast('✅ RÚT TIỀN HOÀN TẤT', `Mã #${txCode} • -$${rawAmt.toLocaleString('en-US')}`, 'emerald');
 
                     document.getElementById('rcpTxCode').textContent = `#${txCode}`;
-                    document.getElementById('rcpMethod').textContent = detailStr;
-                    document.getElementById('rcpAmount').textContent = `-$${amt.toLocaleString('en-US')}`;
+                    document.getElementById('rcpMethod').textContent = methodLabel;
+                    document.getElementById('rcpAmount').textContent = `-$${rawAmt.toLocaleString('en-US')}`;
                     document.getElementById('rcpRemain').textContent = `$${state.balance.toLocaleString('en-US')}`;
-                    walletModal.classList.add('hidden');
-                    document.getElementById('withdrawReceiptModal').classList.remove('hidden');
-                }, 1400);
+                    receiptModal.classList.remove('hidden');
+                }, 1500);
             });
-
-            document.getElementById('btnCloseReceipt').addEventListener('click', () => {
-                document.getElementById('withdrawReceiptModal').classList.add('hidden');
-            });
-
-            const updateNapPreview = () => {
-                const channelMap = {
-                    QR_BANK: { name: 'MB Bank (Ảo)', acc: '8888 9999 6868' },
-                    EWALLET: { name: 'Ví MoMo / ZaloPay (Ảo)', acc: '0988 *** 888' },
-                    NAP_CARD: { name: 'Thẻ Cào Tự Động (Ảo)', acc: 'SERI-9928-1102' }
-                };
-                const info = channelMap[state.napMethod] || channelMap.QR_BANK;
-                const amtShort = formatMoney(state.selectedNapAmount);
-                const chEl = document.getElementById('napChannelLabel');
-                const accEl = document.getElementById('napAccLabel');
-                const memoEl = document.getElementById('napMemoLabel');
-                const amtEl = document.getElementById('napSelectedAmtText');
-                if (chEl) chEl.textContent = info.name;
-                if (accEl) accEl.textContent = info.acc;
-                if (memoEl) memoEl.textContent = `BNHUPPPI ${amtShort}`;
-                if (amtEl) amtEl.textContent = `$${state.selectedNapAmount.toLocaleString('en-US')}`;
-            };
 
             document.querySelectorAll('.nap-method-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('.nap-method-btn').forEach(b => {
-                        b.classList.remove('active', 'border-2', 'border-[#fde047]', 'bg-gradient-to-r', 'from-[#c78d46]', 'to-[#8c5828]', 'text-white', 'font-extrabold', 'shadow-md');
-                        b.classList.add('border', 'border-[#5c4028]', 'bg-[#2d2018]', 'text-[#d6bfa0]', 'font-bold');
-                    });
-                    btn.classList.remove('border', 'border-[#5c4028]', 'bg-[#2d2018]', 'text-[#d6bfa0]', 'font-bold');
-                    btn.classList.add('active', 'border-2', 'border-[#fde047]', 'bg-gradient-to-r', 'from-[#c78d46]', 'to-[#8c5828]', 'text-white', 'font-extrabold', 'shadow-md');
                     state.napMethod = btn.dataset.napmethod;
-                    updateNapPreview();
-                    SoundFX.chip();
-                });
-            });
-
-            document.querySelectorAll('.nap-pack-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.nap-pack-btn').forEach(b => {
-                        b.classList.remove('active', 'bg-[#573b29]', 'border-2', 'border-[#fde047]', 'text-white');
-                        b.classList.add('bg-[#2d2018]', 'border', 'border-amber-500/50', 'text-amber-300');
+                    document.querySelectorAll('.nap-method-btn').forEach(b => {
+                        const active = b.dataset.napmethod === state.napMethod;
+                        b.className = active
+                            ? 'nap-method-btn active relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border-2 border-[#fde047] bg-gradient-to-r from-[#c78d46] to-[#8c5828] text-white font-display font-extrabold text-[11px] sm:text-xs text-center shadow-md transition'
+                            : 'nap-method-btn relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border border-[#5c4028] bg-[#2d2018] text-[#d6bfa0] font-display font-bold text-[11px] sm:text-xs text-center transition';
                     });
-                    btn.classList.remove('bg-[#2d2018]', 'border', 'border-amber-500/50', 'text-amber-300');
-                    btn.classList.add('active', 'bg-[#573b29]', 'border-2', 'border-[#fde047]', 'text-white');
-                    state.selectedNapAmount = Number(btn.dataset.add);
-                    updateNapPreview();
+                    const chEl = document.getElementById('napChannelLabel');
+                    const accEl = document.getElementById('napAccLabel');
+                    if (state.napMethod === 'QR_BANK') {
+                        chEl.textContent = 'MB Bank (Ảo)';
+                        accEl.textContent = '8888 9999 6868';
+                    } else if (state.napMethod === 'EWALLET') {
+                        chEl.textContent = 'Ví MoMo / ZaloPay';
+                        accEl.textContent = '0988 *** 888';
+                    } else {
+                        chEl.textContent = 'Thẻ Cào Tự Động';
+                        accEl.textContent = 'SERI-99281726';
+                    }
                     SoundFX.chip();
                 });
             });
 
-            const btnConfirmDeposit = document.getElementById('btnConfirmDeposit');
-            if (btnConfirmDeposit) {
-                btnConfirmDeposit.addEventListener('click', () => {
-                    const addAmt = state.selectedNapAmount;
-                    const now = new Date();
-                    const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-                    const txCode = `DP${Math.floor(100000 + Math.random() * 900000)}`;
-                    const methodLabel = document.getElementById('napChannelLabel').textContent;
-
-                    const txRecord = {
-                        id: txCode,
-                        time: timeStr,
-                        type: 'NẠP ĐIỂM',
-                        detail: methodLabel,
-                        amount: addAmt,
-                        status: 'Đang duyệt...'
-                    };
-                    state.walletTransactions.push(txRecord);
-                    refreshWalletBalances();
-                    SoundFX.chip();
-
-                    pushTxToast(`Đang kiểm tra giao dịch +$${addAmt.toLocaleString('en-US')}`, `${methodLabel} (#${txCode})`, false);
-                    walletModal.classList.add('hidden');
-
-                    setTimeout(() => {
-                        state.balance += addAmt;
-                        txRecord.status = 'Hoàn tất';
-                        updateMoneyUI();
-                        refreshWalletBalances();
-                        SoundFX.win();
-                        pushTxToast(`Nạp thành công +$${addAmt.toLocaleString('en-US')}`, `Đã cộng điểm vào tài khoản (#${txCode})`, true);
-                    }, 1400);
+            function syncNapAmountDisplay(val) {
+                const cleanAmt = Math.max(0, Math.floor(Number(val) || 0));
+                state.selectedNapAmount = cleanAmt;
+                document.getElementById('napSelectedAmtText').textContent = `$${cleanAmt.toLocaleString('en-US')}`;
+                document.getElementById('napMemoLabel').textContent = `BNHUPPPI ${formatMoney(cleanAmt)}`;
+                document.querySelectorAll('.nap-pack-btn').forEach(b => {
+                    const active = Number(b.dataset.add) === cleanAmt;
+                    b.className = active
+                        ? 'nap-pack-btn active py-1.5 rounded-lg bg-[#573b29] border-2 border-[#fde047] text-white font-display font-extrabold text-xs transition active:scale-95'
+                        : 'nap-pack-btn py-1.5 rounded-lg bg-[#2d2018] hover:bg-[#453124] border border-amber-500/50 text-amber-300 font-display font-extrabold text-xs transition active:scale-95';
                 });
             }
 
+            const napCustomInput = document.getElementById('napCustomAmountInput');
+            if (napCustomInput) {
+                napCustomInput.addEventListener('input', (e) => {
+                    syncNapAmountDisplay(e.target.value);
+                });
+            }
+
+            document.querySelectorAll('.nap-pack-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const packVal = Number(btn.dataset.add);
+                    if (napCustomInput) napCustomInput.value = packVal;
+                    syncNapAmountDisplay(packVal);
+                    SoundFX.chip();
+                });
+            });
+
+            document.getElementById('btnConfirmDeposit').addEventListener('click', () => {
+                const addVal = state.selectedNapAmount;
+                if (!addVal || addVal < 1000) {
+                    showTxToast('⚠️ SỐ TIỀN KHÔNG HỢP LỆ', 'Vui lòng nhập số tiền nạp tối thiểu $1,000', 'rose');
+                    return;
+                }
+                const nowStr = new Date().toTimeString().slice(0, 8);
+                const txCode = `DP${Math.floor(100000 + Math.random() * 900000)}`;
+                const txRecord = {
+                    id: txCode,
+                    time: nowStr,
+                    type: 'NẠP ĐIỂM',
+                    detail: document.getElementById('napChannelLabel').textContent,
+                    amount: addVal,
+                    status: 'Đang duyệt'
+                };
+                state.walletTransactions.unshift(txRecord);
+                refreshWalletUI();
+                SoundFX.chip();
+                showTxToast('⏳ ĐANG KIỂM TRA GIAO DỊCH NẠP', `Mã #${txCode} • +$${addVal.toLocaleString('en-US')}`, 'amber');
+
+                setTimeout(() => {
+                    state.balance += addVal;
+                    txRecord.status = 'Hoàn tất';
+                    updateMoneyUI();
+                    refreshWalletUI();
+                    SoundFX.win();
+                    showTxToast('✅ NẠP ĐIỂM THÀNH CÔNG', `+$${addVal.toLocaleString('en-US')} đã cộng vào tài khoản!`, 'emerald');
+                }, 1500);
+            });
+
             document.getElementById('btnSafeDeposit').addEventListener('click', () => {
-                const amt = Number(document.getElementById('safeAmountInput').value || 0);
-                if (amt <= 0 || amt > state.balance) return;
-                state.balance -= amt;
-                state.safeBalance += amt;
+                const val = Number(document.getElementById('safeAmountInput').value);
+                if (!val || val <= 0 || val > state.balance) return;
+                state.balance -= val;
+                state.safeBalance += val;
                 document.getElementById('safeAmountInput').value = '';
                 updateMoneyUI();
-                refreshWalletBalances();
+                refreshWalletUI();
                 SoundFX.chip();
             });
 
             document.getElementById('btnSafeWithdraw').addEventListener('click', () => {
-                const amt = Number(document.getElementById('safeAmountInput').value || 0);
-                if (amt <= 0 || amt > state.safeBalance) return;
-                state.safeBalance -= amt;
-                state.balance += amt;
+                const val = Number(document.getElementById('safeAmountInput').value);
+                if (!val || val <= 0 || val > state.safeBalance) return;
+                state.safeBalance -= val;
+                state.balance += val;
                 document.getElementById('safeAmountInput').value = '';
                 updateMoneyUI();
-                refreshWalletBalances();
+                refreshWalletUI();
                 SoundFX.chip();
             });
         }
 
-        function placeUserBet(betKey, amount) {
-            if (amount <= 0 || state.balance < amount) {
-                showBanner('HẾT SỐ DƯ', 'Nhấn nút + NẠP để nhận thêm vốn!', 1200);
-                return;
-            }
-            state.balance -= amount;
-            state.userBets[betKey] = (state.userBets[betKey] || 0) + amount;
-            SoundFX.chip();
-            updateMoneyUI();
-            renderCellChips(betKey);
+        function getChipColorClass(amt) {
+            if (amt >= 100000000) return 'chip-100m';
+            if (amt >= 50000000) return 'chip-50m';
+            if (amt >= 25000000) return 'chip-25m';
+            if (amt >= 10000000) return 'chip-10m';
+            if (amt >= 5000000) return 'chip-5m';
+            if (amt >= 1000000) return 'chip-1m';
+            if (amt >= 500000) return 'chip-500k';
+            if (amt >= 100000) return 'chip-100k';
+            if (amt >= 50000) return 'chip-50k';
+            if (amt >= 10000) return 'chip-10k';
+            if (amt >= 5000) return 'chip-5k';
+            return 'chip-1k';
         }
 
-        function animateChipFlight(sourceEl, targetCell, chipText, colorClass) {
-            if (!sourceEl || !targetCell || document.hidden) return;
-            if (activeFlyingChips >= MAX_FLYING_CHIPS) return;
+        function animateUserChipToCell(betKey, amount) {
+            const avatarEl = document.getElementById('playerAvatar') || document.getElementById('playerProfileBox');
+            const targetCell = getBetCell(betKey);
+            if (!avatarEl || !targetCell) return;
 
-            const srcRect = sourceEl.getBoundingClientRect();
-            const dstRect = targetCell.getBoundingClientRect();
-            if (srcRect.width === 0 || dstRect.width === 0) return;
+            const startRect = avatarEl.getBoundingClientRect();
+            const endRect = targetCell.getBoundingClientRect();
+            if (!startRect.width || !endRect.width) return;
 
-            activeFlyingChips++;
-            const startX = srcRect.left + srcRect.width / 2 - 11;
-            const startY = srcRect.top + srcRect.height / 2 - 11;
-            const endX = dstRect.left + dstRect.width / 2 - 11 + (Math.random() * 12 - 6);
-            const endY = dstRect.top + dstRect.height / 2 - 11 + (Math.random() * 8 - 4);
+            const chip = document.createElement('div');
+            chip.className = `bot-flying-chip ${getChipColorClass(amount)}`;
+            chip.textContent = formatMoney(amount);
 
-            const fly = document.createElement('div');
-            fly.className = `bot-flying-chip ${colorClass}`;
-            fly.textContent = chipText;
-            fly.style.left = `${startX}px`;
-            fly.style.top = `${startY}px`;
-            document.body.appendChild(fly);
+            const startX = startRect.left + startRect.width / 2 - 8;
+            const startY = startRect.top + startRect.height / 2 - 8;
+            const endX = endRect.left + endRect.width - 14;
+            const endY = endRect.top + endRect.height - 14;
+
+            chip.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(0.75)`;
+            chip.style.opacity = '1';
+            document.body.appendChild(chip);
 
             requestAnimationFrame(() => {
-                fly.style.transform = `translate3d(${endX - startX}px, ${endY - startY}px, 0) scale(0.95)`;
+                chip.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(1.02)`;
+                setTimeout(() => {
+                    chip.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(0.82)`;
+                    chip.style.opacity = '0';
+                }, 380);
             });
 
             setTimeout(() => {
-                fly.style.opacity = '0';
+                if (chip.parentNode) chip.remove();
+            }, 640);
+        }
+
+        function placeUserBet(betKey, amount) {
+            let actualAmount = amount;
+            if (amount === 'ALL_IN') {
+                actualAmount = state.balance;
+            }
+            if (actualAmount <= 0 || state.balance < actualAmount) {
+                showBanner('HẾT SỐ DƯ', 'Nhấn nút + NẠP để nhận thêm vốn!', 1200);
+                return;
+            }
+            state.balance -= actualAmount;
+            state.userBets[betKey] = (state.userBets[betKey] || 0) + actualAmount;
+            SoundFX.chip();
+            updateMoneyUI();
+            animateUserChipToCell(betKey, actualAmount);
+            renderCellChips(betKey);
+        }
+
+        function animateBotChipToCell(bot, betKey, amount) {
+            if (activeFlyingChips >= MAX_FLYING_CHIPS) return;
+            const botCard = document.getElementById(`bot-${bot.id}`);
+            const targetCell = getBetCell(betKey);
+            if (!botCard || !targetCell) return;
+
+            const startRect = botCard.getBoundingClientRect();
+            const endRect = targetCell.getBoundingClientRect();
+            if (!startRect.width || !endRect.width) return;
+
+            activeFlyingChips++;
+            const chip = document.createElement('div');
+            chip.className = `bot-flying-chip ${getChipColorClass(amount)}`;
+            chip.textContent = formatMoney(amount);
+
+            const startX = startRect.left + startRect.width / 2 - 8;
+            const startY = startRect.top + startRect.height / 2 - 8;
+            const endX = endRect.left + endRect.width - 12;
+            const endY = endRect.top + endRect.height - 12;
+
+            chip.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(0.75)`;
+            chip.style.opacity = '1';
+            document.body.appendChild(chip);
+
+            requestAnimationFrame(() => {
+                chip.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(1.02)`;
                 setTimeout(() => {
-                    fly.remove();
-                    activeFlyingChips = Math.max(0, activeFlyingChips - 1);
-                }, 200);
-            }, 380);
+                    chip.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(0.8)`;
+                    chip.style.opacity = '0';
+                }, 360);
+            });
+
+            setTimeout(() => {
+                if (chip.parentNode) chip.remove();
+                activeFlyingChips = Math.max(0, activeFlyingChips - 1);
+            }, 600);
         }
 
         function placeBotBet(bot, betKey, amount) {
-            if (bot.balance < amount) return;
+            if (bot.balance < amount) {
+                bot.balance += 50000000;
+            }
             bot.balance -= amount;
             bot.bets[betKey] = (bot.bets[betKey] || 0) + amount;
             state.botBets[betKey] = (state.botBets[betKey] || 0) + amount;
 
-            const botEl = document.getElementById(`bot-${bot.id}`);
-            const cell = getBetCell(betKey);
-            const colorClass = amount >= 1000000 ? 'chip-1m' : (amount >= 100000 ? 'chip-100k' : (amount >= 50000 ? 'chip-50k' : 'chip-10k'));
+            const botBalEl = document.getElementById(`bot-bal-${bot.id}`);
+            if (botBalEl) botBalEl.textContent = `$ ${formatMoney(bot.balance)}`;
 
-            if (botEl) {
-                animateChipFlight(botEl, cell, formatMoney(amount), colorClass);
-            }
-            updateBotBalanceUI(bot, -amount);
-            setTimeout(() => renderCellChips(betKey), 340);
-        }
-
-        function simulateCrowdRoomBets() {
-            if (state.phase !== 'BETTING' || document.hidden) return;
-            const roomBadge = document.getElementById('roomPlayersBadge');
-            const poolKeys = ['TAI', 'XIU', 'CHAN', 'LE', 'SUM_9', 'SUM_10', 'SUM_11', 'SUM_12', 'ANY_TRIPLE', 'PAIR_2_5', 'PAIR_3_6', 'SINGLE_1', 'SINGLE_4', 'SINGLE_6'];
-            const bursts = 1 + Math.floor(Math.random() * 2);
-
-            for (let i = 0; i < bursts; i++) {
-                setTimeout(() => {
-                    if (state.phase !== 'BETTING') return;
-                    const betKey = poolKeys[Math.floor(Math.random() * poolKeys.length)];
-                    const amount = [10000, 50000, 100000, 500000][Math.floor(Math.random() * 4)];
-                    state.botBets[betKey] = (state.botBets[betKey] || 0) + amount;
-
-                    const cell = getBetCell(betKey);
-                    const colorClass = amount >= 500000 ? 'chip-500k' : (amount >= 100000 ? 'chip-100k' : (amount >= 50000 ? 'chip-50k' : 'chip-10k'));
-                    animateChipFlight(roomBadge, cell, formatMoney(amount), colorClass);
-                    setTimeout(() => renderCellChips(betKey), 340);
-                }, i * 200);
-            }
+            animateBotChipToCell(bot, betKey, amount);
+            renderCellChips(betKey);
         }
 
         function renderCellChips(betKey) {
@@ -2416,31 +2298,28 @@
                     poolTag.className = 'cell-total-pool';
                     cell.appendChild(poolTag);
                 }
-                poolTag.textContent = `$${formatMoney(totalPool)}`;
+                poolTag.textContent = formatPoolCompact(totalPool);
             } else if (poolTag) {
                 poolTag.remove();
             }
 
-            let chip = cell.querySelector('.board-chip');
+            // Chỉ 1 đồng phỉnh mini (11px) sát góc dưới phải, không bao giờ đè lên số hay xúc xắc giữa ô
+            let miniChip = cell.querySelector('.board-chip-scatter');
             if (botAmt > 0) {
-                const colorClass = botAmt >= 1000000 ? 'chip-1m' : (botAmt >= 100000 ? 'chip-100k' : (botAmt >= 50000 ? 'chip-50k' : 'chip-10k'));
-                if (!chip) {
-                    chip = document.createElement('div');
-                    chip.style.top = '3px';
-                    chip.style.right = '3px';
-                    cell.appendChild(chip);
+                if (!miniChip) {
+                    miniChip = document.createElement('div');
+                    cell.appendChild(miniChip);
                 }
-                chip.className = `board-chip ${colorClass}`;
-                chip.textContent = formatMoney(botAmt);
-            } else if (chip) {
-                chip.remove();
+                miniChip.className = `board-chip-scatter ${getChipColorClass(botAmt)}`;
+            } else if (miniChip) {
+                miniChip.remove();
             }
 
             let badge = cell.querySelector('.user-bet-badge');
             if (userAmt > 0) {
                 if (!badge) {
                     badge = document.createElement('div');
-                    badge.className = 'user-bet-badge absolute bottom-1 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 font-display font-extrabold text-[10px] px-1.5 rounded-full shadow-md border border-white z-20 whitespace-nowrap';
+                    badge.className = 'user-bet-badge absolute bottom-0.5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 font-display font-extrabold text-[9px] px-1.5 rounded-full shadow-md border border-white z-20 whitespace-nowrap';
                     cell.appendChild(badge);
                 }
                 badge.textContent = formatMoney(userAmt);
@@ -2466,95 +2345,163 @@
             }, duration);
         }
 
+        const ALL_CROWD_TARGETS = [
+            'XIU', 'TAI', 'CHAN', 'LE',
+            'DOUBLE_1', 'DOUBLE_2', 'DOUBLE_3', 'DOUBLE_4', 'DOUBLE_5', 'DOUBLE_6',
+            'TRIPLE_1', 'TRIPLE_2', 'TRIPLE_3', 'ANY_TRIPLE', 'TRIPLE_4', 'TRIPLE_5', 'TRIPLE_6',
+            'SUM_4', 'SUM_5', 'SUM_6', 'SUM_7', 'SUM_8', 'SUM_9', 'SUM_10',
+            'SUM_11', 'SUM_12', 'SUM_13', 'SUM_14', 'SUM_15', 'SUM_16', 'SUM_17',
+            'PAIR_1_2', 'PAIR_1_3', 'PAIR_1_4', 'PAIR_1_5', 'PAIR_1_6',
+            'PAIR_2_3', 'PAIR_2_4', 'PAIR_2_5', 'PAIR_2_6',
+            'PAIR_3_4', 'PAIR_3_5', 'PAIR_3_6',
+            'PAIR_4_5', 'PAIR_4_6', 'PAIR_5_6',
+            'SINGLE_1', 'SINGLE_2', 'SINGLE_3', 'SINGLE_4', 'SINGLE_5', 'SINGLE_6'
+        ];
+
         function simulateBotAction() {
             if (state.phase !== 'BETTING') return;
-            const activeBots = BOTS.filter(() => Math.random() > 0.45);
+            const activeBots = BOTS.filter(() => Math.random() > 0.34);
             activeBots.forEach(bot => {
-                let targetBet = 'TAI';
-                let chip = 5000;
+                const bursts = Math.random() > 0.55 ? 2 : 1;
+                for (let b = 0; b < bursts; b++) {
+                    let targetBet = 'TAI';
+                    let chip = 10000;
 
-                if (bot.style === 'high') {
-                    const mains = ['TAI', 'XIU', 'CHAN', 'LE'];
-                    targetBet = mains[Math.floor(Math.random() * mains.length)];
-                    chip = [100000, 500000, 1000000][Math.floor(Math.random() * 3)];
-                } else if (bot.style === 'trend') {
-                    const lastType = state.history[state.history.length - 1].type;
-                    targetBet = lastType === 'BAO' ? 'TAI' : lastType;
-                    chip = [50000, 100000][Math.floor(Math.random() * 2)];
-                } else {
-                    const pool = ['SUM_9', 'SUM_10', 'SUM_11', 'SUM_12', 'ANY_TRIPLE', 'PAIR_3_6', 'PAIR_2_5', 'SINGLE_6', 'SINGLE_1'];
-                    targetBet = pool[Math.floor(Math.random() * pool.length)];
-                    chip = [10000, 50000][Math.floor(Math.random() * 2)];
+                    if (bot.style === 'high') {
+                        const pool = ['TAI', 'XIU', 'CHAN', 'LE', 'SUM_10', 'SUM_11', 'ANY_TRIPLE', 'SINGLE_6', 'SINGLE_1'];
+                        targetBet = pool[Math.floor(Math.random() * pool.length)];
+                        chip = [50000, 100000, 500000, 1000000][Math.floor(Math.random() * 4)];
+                    } else if (bot.style === 'trend') {
+                        const lastType = state.history[state.history.length - 1].type;
+                        const mainPick = lastType === 'BAO' ? 'TAI' : lastType;
+                        const extraPool = [mainPick, mainPick, 'CHAN', 'LE', 'PAIR_3_6', 'PAIR_2_5', 'PAIR_1_4', 'SUM_9', 'SUM_12'];
+                        targetBet = extraPool[Math.floor(Math.random() * extraPool.length)];
+                        chip = [20000, 50000, 100000, 200000][Math.floor(Math.random() * 4)];
+                    } else {
+                        targetBet = ALL_CROWD_TARGETS[Math.floor(Math.random() * ALL_CROWD_TARGETS.length)];
+                        chip = [10000, 20000, 50000, 100000][Math.floor(Math.random() * 4)];
+                    }
+
+                    placeBotBet(bot, targetBet, chip);
                 }
-
-                placeBotBet(bot, targetBet, chip);
             });
-            simulateCrowdRoomBets();
         }
 
-        function animateWinPayoutToAvatar(wonEntries, totalWin) {
-            const targetEl = document.getElementById('playerAvatar') || document.getElementById('playerProfileBox');
-            const targetRect = targetEl.getBoundingClientRect();
+        function animateCrowdChipToCell(betKey, amount) {
+            if (activeFlyingChips >= MAX_FLYING_CHIPS) return;
+            const badgeEl = document.getElementById('roomPlayersBadge');
+            const targetCell = getBetCell(betKey);
+            if (!badgeEl || !targetCell) return;
+
+            const startRect = badgeEl.getBoundingClientRect();
+            const endRect = targetCell.getBoundingClientRect();
+            if (!startRect.width || !endRect.width) return;
+
+            activeFlyingChips++;
+            const chip = document.createElement('div');
+            chip.className = `bot-flying-chip ${getChipColorClass(amount)}`;
+            chip.textContent = formatMoney(amount);
+
+            const startX = startRect.left + startRect.width / 2 - 8;
+            const startY = startRect.top + startRect.height / 2 - 8;
+            const endX = endRect.left + endRect.width - 12;
+            const endY = endRect.top + endRect.height - 12;
+
+            chip.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(0.72)`;
+            chip.style.opacity = '1';
+            document.body.appendChild(chip);
+
+            requestAnimationFrame(() => {
+                chip.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(1.02)`;
+                setTimeout(() => {
+                    chip.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(0.8)`;
+                    chip.style.opacity = '0';
+                }, 360);
+            });
+
+            setTimeout(() => {
+                if (chip.parentNode) chip.remove();
+                activeFlyingChips = Math.max(0, activeFlyingChips - 1);
+            }, 600);
+        }
+
+        function simulateCrowdRoomBets() {
+            if (state.phase !== 'BETTING') return;
+            const crowdBettors = Math.floor(Math.random() * 4) + 3;
+            const crowdChips = [5000, 10000, 20000, 50000, 100000, 200000, 500000];
+
+            for (let i = 0; i < crowdBettors; i++) {
+                const target = ALL_CROWD_TARGETS[Math.floor(Math.random() * ALL_CROWD_TARGETS.length)];
+                const chip = crowdChips[Math.floor(Math.random() * crowdChips.length)];
+                state.botBets[target] = (state.botBets[target] || 0) + chip;
+                animateCrowdChipToCell(target, chip);
+                renderCellChips(target);
+            }
+        }
+
+        function triggerWinCoinBurst(wonEntries, totalWin) {
+            const targetBox = document.getElementById('playerAvatar') || document.getElementById('playerProfileBox');
+            const targetRect = targetBox.getBoundingClientRect();
             const destX = targetRect.left + targetRect.width / 2;
             const destY = targetRect.top + targetRect.height / 2;
 
-            wonEntries.forEach(({ betKey, winAmount }) => {
+            wonEntries.forEach(([betKey, winAmt], idx) => {
                 const cell = document.querySelector(`.bet-cell[data-bet="${betKey}"]`);
                 if (!cell) return;
 
-                const winBadge = document.createElement('div');
-                winBadge.className = 'cell-win-amount';
-                winBadge.textContent = `+$${formatMoney(winAmount)}`;
-                cell.appendChild(winBadge);
+                const winTag = document.createElement('div');
+                winTag.className = 'cell-win-amount';
+                winTag.textContent = `+$${formatMoney(winAmt)}`;
+                cell.appendChild(winTag);
+
+                const cellRect = cell.getBoundingClientRect();
+                const startX = cellRect.left + cellRect.width / 2;
+                const startY = cellRect.top + cellRect.height / 2;
 
                 setTimeout(() => {
-                    const cellRect = cell.getBoundingClientRect();
-                    const startX = cellRect.left + cellRect.width / 2;
-                    const startY = cellRect.top + cellRect.height / 2;
-
-                    const flyer = document.createElement('div');
-                    flyer.className = 'flying-win-chip';
-                    flyer.textContent = `+$${formatMoney(winAmount)}`;
-                    flyer.style.left = `${startX - 24}px`;
-                    flyer.style.top = `${startY - 10}px`;
-                    document.body.appendChild(flyer);
-
-                    winBadge.style.opacity = '0.35';
+                    const coin = document.createElement('div');
+                    coin.className = 'flying-win-chip';
+                    coin.textContent = `+$${formatMoney(winAmt)}`;
+                    coin.style.left = `${startX - 24}px`;
+                    coin.style.top = `${startY - 10}px`;
+                    document.body.appendChild(coin);
 
                     requestAnimationFrame(() => {
                         const dx = destX - startX;
                         const dy = destY - startY;
-                        flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.85)`;
+                        coin.style.transform = `translate(${dx}px, ${dy}px) scale(0.75)`;
+                        coin.style.opacity = '0.2';
                     });
 
-                    setTimeout(() => {
-                        flyer.style.opacity = '0';
-                        setTimeout(() => flyer.remove(), 250);
-                    }, 750);
-                }, 1050);
+                    setTimeout(() => coin.remove(), 880);
+                }, idx * 110);
             });
 
             setTimeout(() => {
-                state.balance += totalWin;
-                updateMoneyUI();
-                SoundFX.win();
-
                 const profileBox = document.getElementById('playerProfileBox');
-                const avatarEl = document.getElementById('playerAvatar');
-                if (avatarEl) {
-                    avatarEl.style.transform = 'scale(1.18)';
-                    setTimeout(() => { avatarEl.style.transform = 'scale(1)'; }, 450);
-                }
+                if (!profileBox) return;
+                const oldPop = profileBox.querySelector('.avatar-total-popup');
+                if (oldPop) oldPop.remove();
 
                 const popup = document.createElement('div');
                 popup.className = 'avatar-total-popup';
                 popup.textContent = `+$${totalWin.toLocaleString('en-US')}`;
                 profileBox.appendChild(popup);
+
+                const avatar = document.getElementById('playerAvatar');
+                if (avatar) {
+                    avatar.style.transform = 'scale(1.18)';
+                    setTimeout(() => { avatar.style.transform = 'scale(1)'; }, 450);
+                }
+
                 setTimeout(() => popup.remove(), 2450);
-            }, 1850);
+            }, Math.min(wonEntries.length * 110 + 420, 1100));
         }
 
         function evaluateRound(d1, d2, d3) {
+            if (state.roundResolved) return;
+            state.roundResolved = true;
+
             const dice = [d1, d2, d3];
             const sum = d1 + d2 + d3;
             const isTriple = (d1 === d2 && d2 === d3);
@@ -2593,33 +2540,52 @@
                 if (cell) cell.classList.add('winner');
             });
 
-            BOTS.forEach(bot => {
-                let botWin = 0;
-                Object.entries(bot.bets).forEach(([bKey, bAmt]) => {
-                    if (winningBets[bKey]) {
-                        botWin += bAmt * winningBets[bKey];
-                    }
-                });
-                if (botWin > 0) {
-                    setTimeout(() => {
-                        bot.balance += botWin;
-                        updateBotBalanceUI(bot, botWin);
-                    }, 900);
-                }
-            });
-
             let totalWin = 0;
             const wonEntries = [];
             Object.entries(state.userBets).forEach(([betKey, amount]) => {
                 if (winningBets[betKey]) {
                     const winAmt = amount * winningBets[betKey];
                     totalWin += winAmt;
-                    wonEntries.push({ betKey, winAmount: winAmt });
+                    wonEntries.push([betKey, winAmt]);
+                }
+            });
+
+            BOTS.forEach(bot => {
+                let botTotalBet = 0;
+                let botTotalReturn = 0;
+                Object.entries(bot.bets).forEach(([betKey, amt]) => {
+                    botTotalBet += amt;
+                    if (winningBets[betKey]) {
+                        botTotalReturn += amt * winningBets[betKey];
+                    }
+                });
+
+                if (botTotalBet > 0) {
+                    bot.balance += botTotalReturn;
+                    const botBalEl = document.getElementById(`bot-bal-${bot.id}`);
+                    if (botBalEl) botBalEl.textContent = `$ ${formatMoney(bot.balance)}`;
+
+                    const netDelta = botTotalReturn - botTotalBet;
+                    const card = document.getElementById(`bot-${bot.id}`);
+                    if (card && netDelta !== 0) {
+                        const oldTag = card.querySelector('.bot-delta-popup');
+                        if (oldTag) oldTag.remove();
+                        const tag = document.createElement('div');
+                        tag.className = `bot-delta-popup ${netDelta > 0
+                            ? 'bg-emerald-500 text-slate-950 border border-white shadow-[0_0_10px_rgba(16,185,129,0.9)]'
+                            : 'bg-rose-600/95 text-white border border-rose-300'}`;
+                        tag.textContent = netDelta > 0 ? `+$${formatMoney(netDelta)}` : `-$${formatMoney(Math.abs(netDelta))}`;
+                        card.appendChild(tag);
+                        setTimeout(() => tag.remove(), 1850);
+                    }
                 }
             });
 
             if (totalWin > 0) {
-                animateWinPayoutToAvatar(wonEntries, totalWin);
+                state.balance += totalWin;
+                updateMoneyUI();
+                SoundFX.win();
+                triggerWinCoinBurst(wonEntries, totalWin);
                 showBanner(`THẮNG LỚN +$${totalWin.toLocaleString('en-US')}`, `Kết quả: ${d1} - ${d2} - ${d3} (Tổng ${sum})`, 3200);
             } else {
                 const typeStr = isTriple ? 'BÃO' : (sum >= 11 ? 'TÀI' : 'XỈU');
@@ -2631,45 +2597,197 @@
             renderHistory();
         }
 
+        function createSqueezeDice3D(val) {
+            const pipMap = {
+                1: [4],
+                2: [2, 6],
+                3: [2, 4, 6],
+                4: [0, 2, 6, 8],
+                5: [0, 2, 4, 6, 8],
+                6: [0, 2, 3, 5, 6, 8]
+            };
+            const isRed = (val === 1 || val === 4);
+            let pipsHTML = '';
+            for (let i = 0; i < 9; i++) {
+                if (pipMap[val] && pipMap[val].includes(i)) {
+                    pipsHTML += `<span class="pip-3d ${isRed ? 'red' : ''}"></span>`;
+                } else {
+                    pipsHTML += `<span></span>`;
+                }
+            }
+            return pipsHTML;
+        }
+
+        function openSqueezeMode(d1, d2, d3) {
+            state.phase = 'SQUEEZING';
+            document.getElementById('phaseLabel').textContent = 'NẶN BÁT';
+            document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-amber-300 mt-0.5';
+
+            const overlay = document.getElementById('squeezeOverlay');
+            const bowl = document.getElementById('squeezeBowl');
+            const plateInner = document.getElementById('squeezePlateInner');
+
+            const spots = [
+                { top: '20%', left: '24%', rot: -14 },
+                { top: '22%', right: '22%', rot: 16 },
+                { bottom: '20%', left: '36%', rot: -6 }
+            ];
+
+            plateInner.innerHTML = [d1, d2, d3].map((val, i) => {
+                const sp = spots[i];
+                const posStyle = `top:${sp.top || 'auto'};bottom:${sp.bottom || 'auto'};left:${sp.left || 'auto'};right:${sp.right || 'auto'};transform:rotate(${sp.rot}deg);`;
+                return `<div class="squeeze-dice-3d" style="${posStyle}">${createSqueezeDice3D(val)}</div>`;
+            }).join('');
+
+            bowl.style.transition = 'none';
+            bowl.style.transform = 'translate3d(0px, 0px, 0) rotate(0deg)';
+            bowl.style.opacity = '1';
+            overlay.classList.remove('hidden');
+
+            let isDragging = false;
+            let startX = 0, startY = 0, curX = 0, curY = 0;
+
+            const onStart = (e) => {
+                isDragging = true;
+                bowl.style.transition = 'none';
+                const pt = e.touches ? e.touches[0] : e;
+                startX = pt.clientX - curX;
+                startY = pt.clientY - curY;
+            };
+
+            const onMove = (e) => {
+                if (!isDragging) return;
+                if (e.cancelable) e.preventDefault();
+                const pt = e.touches ? e.touches[0] : e;
+                const rawX = pt.clientX - startX;
+                const rawY = pt.clientY - startY;
+                curX = rawX * 0.92;
+                curY = rawY * 0.92;
+                const dist = Math.hypot(curX, curY);
+                const tilt = Math.max(-14, Math.min(14, curX * 0.08));
+                bowl.style.transform = `translate3d(${curX}px, ${curY}px, 0) rotate(${tilt}deg)`;
+                if (dist > 105) {
+                    cleanup();
+                    finishSqueezeAndReveal();
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                const dist = Math.hypot(curX, curY);
+                if (dist > 82) {
+                    cleanup();
+                    finishSqueezeAndReveal();
+                } else {
+                    curX = 0;
+                    curY = 0;
+                    bowl.style.transition = 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    bowl.style.transform = 'translate3d(0px, 0px, 0) rotate(0deg)';
+                }
+            };
+
+            const cleanup = () => {
+                bowl.removeEventListener('mousedown', onStart);
+                window.removeEventListener('mousemove', onMove);
+                window.removeEventListener('mouseup', onEnd);
+                bowl.removeEventListener('touchstart', onStart);
+                window.removeEventListener('touchmove', onMove);
+                window.removeEventListener('touchend', onEnd);
+            };
+
+            bowl._cleanup = cleanup;
+            bowl.addEventListener('mousedown', onStart);
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onEnd);
+            bowl.addEventListener('touchstart', onStart, { passive: true });
+            window.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onEnd);
+
+            let autoSec = 12;
+            document.getElementById('squeezeAutoCountdown').textContent = autoSec;
+            clearInterval(state.squeezeTimer);
+            state.squeezeTimer = setInterval(() => {
+                autoSec--;
+                document.getElementById('squeezeAutoCountdown').textContent = Math.max(0, autoSec);
+                if (autoSec <= 0) {
+                    finishSqueezeAndReveal();
+                }
+            }, 1000);
+        }
+
+        function finishSqueezeAndReveal() {
+            if (state.roundResolved) return;
+            clearInterval(state.squeezeTimer);
+
+            const overlay = document.getElementById('squeezeOverlay');
+            const bowl = document.getElementById('squeezeBowl');
+            if (bowl._cleanup) bowl._cleanup();
+
+            bowl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+            bowl.style.transform = 'translate3d(175px, -110px, 0) rotate(22deg) scale(0.8)';
+            bowl.style.opacity = '0';
+
+            const [d1, d2, d3] = state.pendingDice;
+            document.getElementById('bowlDice').innerHTML =
+                createDiceHTML(d1, 'bowl') + createDiceHTML(d2, 'bowl') + createDiceHTML(d3, 'bowl');
+            document.getElementById('shakerDome').classList.add('opened');
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                state.phase = 'RESULT';
+                document.getElementById('phaseLabel').textContent = 'MỞ BÁT';
+                document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-rose-400 mt-0.5';
+                evaluateRound(d1, d2, d3);
+
+                setTimeout(() => {
+                    startNewRound();
+                }, 6000);
+            }, 420);
+        }
+
         function startNewRound() {
+            clearInterval(botRushTimer);
+            clearInterval(botRushTimer2);
+            clearInterval(crowdRushTimer);
+
             if (Object.keys(state.userBets).length > 0) {
                 state.lastUserBets = { ...state.userBets };
             }
 
             state.userBets = {};
             state.botBets = {};
-            BOTS.forEach(b => {
-                b.bets = {};
-                if (b.balance < 1000000) {
-                    b.balance += 15000000;
-                    updateBotBalanceUI(b, 15000000);
-                }
-            });
+            state.roundResolved = false;
+            BOTS.forEach(b => { b.bets = {}; });
 
-            const deltaPlayers = Math.floor(Math.random() * 9) - 4;
-            state.roomPlayers = Math.max(112, Math.min(265, state.roomPlayers + deltaPlayers));
+            const deltaPlayers = Math.floor(Math.random() * 11) - 4;
+            state.roomPlayers = Math.max(122, Math.min(245, state.roomPlayers + deltaPlayers));
             const roomCountEl = document.getElementById('roomPlayerCount');
             if (roomCountEl) roomCountEl.textContent = state.roomPlayers;
 
+            state.pendingDice = generateRiggedOrRandomDice(state.forcedNextOutcome);
+            state.forcedNextOutcome = null;
+            updateFuturePreviewUI();
+
             state.sessionId++;
             document.getElementById('sessionId').textContent = `#${state.sessionId}`;
+            const md5El = document.getElementById('sessionMd5');
+            if (md5El) {
+                const chars = '0123456789abcdef';
+                let hash = '';
+                for (let i = 0; i < 32; i++) hash += chars[Math.floor(Math.random() * 16)];
+                md5El.textContent = hash;
+            }
             updateMoneyUI();
 
             document.querySelectorAll('.bet-cell').forEach(c => {
                 c.classList.remove('winner');
-                c.querySelectorAll('.board-chip, .user-bet-badge, .cell-win-amount, .cell-total-pool').forEach(el => el.remove());
+                c.querySelectorAll('.board-chip-scatter, .user-bet-badge, .cell-win-amount, .cell-total-pool').forEach(el => el.remove());
             });
-
-            state.pendingDice = [
-                Math.floor(Math.random() * 6) + 1,
-                Math.floor(Math.random() * 6) + 1,
-                Math.floor(Math.random() * 6) + 1
-            ];
-            updateFuturePreviewUI();
 
             state.phase = 'SHAKING';
             document.getElementById('phaseLabel').textContent = 'XÓC ĐĨA';
-            document.getElementById('phaseLabel').className = 'text-[10px] font-bold uppercase tracking-wider text-amber-400 mt-0.5';
+            document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-amber-400 mt-0.5';
             const dome = document.getElementById('shakerDome');
             dome.classList.remove('opened');
             dome.classList.add('shaking');
@@ -2686,180 +2804,64 @@
                 state.phase = 'BETTING';
                 state.timeLeft = 25;
                 document.getElementById('phaseLabel').textContent = 'ĐẶT CƯỢC';
-                document.getElementById('phaseLabel').className = 'text-[10px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5';
+                document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5';
                 showBanner('BẮT ĐẦU CƯỢC', 'Mời bạn chọn phỉnh và đặt cửa', 1400);
+
+                simulateBotAction();
+                simulateCrowdRoomBets();
+
+                botRushTimer = setInterval(() => {
+                    if (state.phase === 'BETTING' && state.timeLeft > 1) simulateBotAction();
+                }, 850);
+
+                botRushTimer2 = setInterval(() => {
+                    if (state.phase === 'BETTING' && state.timeLeft > 1) simulateBotAction();
+                }, 1350);
+
+                crowdRushTimer = setInterval(() => {
+                    if (state.phase === 'BETTING' && state.timeLeft > 1) simulateCrowdRoomBets();
+                }, 900);
             }, 2200);
         }
 
-        function finishRevealAndResolve() {
-            if (state.roundResolved) return;
-            state.roundResolved = true;
-            clearInterval(state.squeezeTimer);
-
-            const overlay = document.getElementById('squeezeOverlay');
-            overlay.classList.add('hidden');
-            document.getElementById('shakerDome').classList.add('opened');
-
-            const [d1, d2, d3] = state.pendingDice;
-            setTimeout(() => {
-                evaluateRound(d1, d2, d3);
-            }, 350);
-
-            setTimeout(() => {
-                startNewRound();
-            }, 6200);
-        }
-
-        function openSqueezeModal(d1, d2, d3) {
-            const overlay = document.getElementById('squeezeOverlay');
-            const plateInner = document.getElementById('squeezePlateInner');
-            const bowl = document.getElementById('squeezeBowl');
-            const countdownEl = document.getElementById('squeezeAutoCountdown');
-
-            // Render 3 viên xúc xắc 3D sắc nét trong lòng đĩa
-            plateInner.innerHTML = '';
-            const pipMap = {
-                1: [4],
-                2: [2, 6],
-                3: [2, 4, 6],
-                4: [0, 2, 6, 8],
-                5: [0, 2, 4, 6, 8],
-                6: [0, 2, 3, 5, 6, 8]
-            };
-            const positions = [
-                { top: '18%', left: '20%', rot: '-16deg' },
-                { top: '20%', left: '53%', rot: '21deg' },
-                { top: '53%', left: '36%', rot: '-7deg' }
-            ];
-
-            [d1, d2, d3].forEach((val, idx) => {
-                const diceEl = document.createElement('div');
-                diceEl.className = 'squeeze-dice-3d';
-                diceEl.style.top = positions[idx].top;
-                diceEl.style.left = positions[idx].left;
-                diceEl.style.transform = `rotate(${positions[idx].rot})`;
-
-                const isRed = (val === 1 || val === 4);
-                let pipsHtml = '';
-                for (let i = 0; i < 9; i++) {
-                    if (pipMap[val] && pipMap[val].includes(i)) {
-                        pipsHtml += `<span class="pip-3d ${isRed ? 'red' : ''}"></span>`;
-                    } else {
-                        pipsHtml += `<span></span>`;
-                    }
-                }
-                diceEl.innerHTML = pipsHtml;
-                plateInner.appendChild(diceEl);
-            });
-
-            bowl.style.transition = 'none';
-            bowl.style.transform = 'translate(0px, 0px) rotate(0deg)';
-            bowl.style.boxShadow = '0 22px 42px rgba(0, 0, 0, 0.96), 0 0 0 2px #78350f, inset 0 6px 14px rgba(255, 255, 255, 0.32), inset 0 -10px 22px rgba(0, 0, 0, 0.9)';
-            bowl.style.opacity = '1';
-            overlay.classList.remove('hidden');
-
-            let autoSec = 12;
-            countdownEl.textContent = autoSec;
-            clearInterval(state.squeezeTimer);
-            state.squeezeTimer = setInterval(() => {
-                autoSec--;
-                countdownEl.textContent = Math.max(0, autoSec);
-                if (autoSec <= 0) {
-                    finishRevealAndResolve();
-                }
-            }, 1000);
-
-            let isDragging = false;
-            let startX = 0, startY = 0;
-            let currentDx = 0, currentDy = 0;
-
-            const onPointerDown = (e) => {
-                isDragging = true;
-                bowl.style.transition = 'none';
-                const pt = e.touches ? e.touches[0] : e;
-                startX = pt.clientX - currentDx;
-                startY = pt.clientY - currentDy;
-                SoundFX.tick(false);
-            };
-
-            const onPointerMove = (e) => {
-                if (!isDragging) return;
-                const pt = e.touches ? e.touches[0] : e;
-                currentDx = pt.clientX - startX;
-                currentDy = pt.clientY - startY;
-
-                const tilt = Math.max(-18, Math.min(18, currentDx * 0.12));
-                bowl.style.transform = `translate(${currentDx}px, ${currentDy}px) rotate(${tilt}deg)`;
-                bowl.style.boxShadow = `${-currentDx * 0.25}px ${22 - currentDy * 0.2}px 45px rgba(0, 0, 0, 0.92), 0 0 0 2px #78350f, inset 0 6px 14px rgba(255, 255, 255, 0.32)`;
-
-                const dist = Math.hypot(currentDx, currentDy);
-                if (dist > 118) {
-                    isDragging = false;
-                    SoundFX.chip();
-                    bowl.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease';
-                    bowl.style.transform = `translate(${currentDx * 2.1}px, ${currentDy * 2.1}px) rotate(${tilt * 1.8}deg)`;
-                    bowl.style.opacity = '0';
-                    setTimeout(finishRevealAndResolve, 320);
-                }
-            };
-
-            const onPointerUp = () => {
-                if (!isDragging) return;
-                isDragging = false;
-                const dist = Math.hypot(currentDx, currentDy);
-                if (dist > 82) {
-                    SoundFX.chip();
-                    bowl.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
-                    bowl.style.transform = `translate(${currentDx * 2.2}px, ${currentDy * 2.2}px)`;
-                    bowl.style.opacity = '0';
-                    setTimeout(finishRevealAndResolve, 300);
-                } else {
-                    // Đàn hồi nhẹ về vị trí ban đầu nếu chỉ kéo hé xem
-                    currentDx = 0;
-                    currentDy = 0;
-                    bowl.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease';
-                    bowl.style.transform = 'translate(0px, 0px) rotate(0deg)';
-                    bowl.style.boxShadow = '0 22px 42px rgba(0, 0, 0, 0.96), 0 0 0 2px #78350f, inset 0 6px 14px rgba(255, 255, 255, 0.32), inset 0 -10px 22px rgba(0, 0, 0, 0.9)';
-                }
-            };
-
-            bowl.onmousedown = onPointerDown;
-            bowl.ontouchstart = onPointerDown;
-            window.onmousemove = onPointerMove;
-            window.ontouchmove = onPointerMove;
-            window.onmouseup = onPointerUp;
-            window.ontouchend = onPointerUp;
-
-            document.getElementById('btnRevealNow').onclick = () => {
-                SoundFX.chip();
-                bowl.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease';
-                bowl.style.transform = 'translate(165px, -120px) rotate(22deg)';
-                bowl.style.opacity = '0';
-                setTimeout(finishRevealAndResolve, 300);
-            };
-        }
-
         function openBowlAndResolve() {
-            state.phase = 'RESULT';
-            state.roundResolved = false;
-            document.getElementById('phaseLabel').textContent = 'MỞ BÁT';
-            document.getElementById('phaseLabel').className = 'text-[10px] font-bold uppercase tracking-wider text-rose-400 mt-0.5';
+            clearInterval(botRushTimer);
+            clearInterval(botRushTimer2);
+            clearInterval(crowdRushTimer);
 
             const [d1, d2, d3] = state.pendingDice;
+
+            if (state.squeezeEnabled) {
+                openSqueezeMode(d1, d2, d3);
+                return;
+            }
+
+            state.phase = 'RESULT';
+            document.getElementById('phaseLabel').textContent = 'MỞ BÁT';
+            document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-rose-400 mt-0.5';
+
             document.getElementById('bowlDice').innerHTML =
                 createDiceHTML(d1, 'bowl') + createDiceHTML(d2, 'bowl') + createDiceHTML(d3, 'bowl');
 
-            if (state.squeezeEnabled) {
-                openSqueezeModal(d1, d2, d3);
-            } else {
-                finishRevealAndResolve();
-            }
+            document.getElementById('shakerDome').classList.add('opened');
+
+            setTimeout(() => {
+                evaluateRound(d1, d2, d3);
+            }, 500);
+
+            setTimeout(() => {
+                startNewRound();
+            }, 6500);
         }
 
         setInterval(() => {
             if (state.phase === 'BETTING') {
                 const timerEl = document.getElementById('timerCircle');
                 timerEl.textContent = state.timeLeft;
+
+                if (state.timeLeft === 20) {
+                    triggerSecond20SecretGlint();
+                }
 
                 if (state.timeLeft <= 5 && state.timeLeft > 0) {
                     timerEl.classList.add('text-rose-500', 'border-rose-500');
@@ -2868,12 +2870,8 @@
                     timerEl.classList.remove('text-rose-500', 'border-rose-500');
                 }
 
-                if (state.timeLeft > 1) {
-                    simulateBotAction();
-                }
-
                 if (state.timeLeft <= 0) {
-                    showBanner('NGƯNG CƯỢC', state.squeezeEnabled ? 'Chuẩn bị nặn bát...' : 'Chuẩn bị mở bát...', 1100);
+                    showBanner('NGƯNG CƯỢC', 'Chuẩn bị mở bát...', 1200);
                     openBowlAndResolve();
                 } else {
                     state.timeLeft--;
@@ -2884,16 +2882,12 @@
         window.addEventListener('resize', fitBoardToScreen);
         window.addEventListener('orientationchange', () => setTimeout(fitBoardToScreen, 120));
 
+        let gameBooted = false;
         function bootGame() {
-            if (window.__sicboBooted) return;
-            window.__sicboBooted = true;
-            try {
-                initBoardUI();
-                startNewRound();
-                setTimeout(fitBoardToScreen, 100);
-            } catch (err) {
-                console.error('Sicbo boot error:', err);
-            }
+            if (gameBooted) return;
+            gameBooted = true;
+            initBoardUI();
+            startNewRound();
         }
 
         if (document.readyState === 'loading') {
@@ -2901,6 +2895,7 @@
         } else {
             bootGame();
         }
+        window.addEventListener('load', bootGame);
     </script>
 </body>
 </html>
